@@ -16,136 +16,125 @@
 <meta name="keywords" content="PLL,锁相环,全数字锁相环,ADPLL,模拟电路,集成电路设计,芯片设计,AI智能体,开源,抖动,相位噪声,压控振荡器,VCO">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ai4ic — IC design × AI agents","url":"https://ai4icer.github.io/","inLanguage":["en","zh-CN"],"author":{"@type":"Person","name":"ai4ic","url":"https://github.com/ai4icer"}}</script>
 <style>
-:root{--bg:#fafbf9;--surface:#fff;--ink:#0f172a;--muted:#52606f;--line:#dbe2ea;--accent:#0f766e;--accent-ink:#fff;--chip:#eef6f5}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--surface:#151b24;--ink:#e6edf3;--muted:#9aa7b4;--line:#26303d;--accent:#2dd4bf;--accent-ink:#06231f;--chip:#12302c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-header{padding:64px 0 8px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
-h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:10px 0}
-.lede{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:760px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
-.btn{display:inline-block;padding:11px 20px;border:1px solid var(--accent);border-radius:8px;font-weight:600}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:34px 0}
-.kpi{background:var(--surface);padding:18px}.kpi b{display:block;font-size:clamp(21px,2.6vw,28px);white-space:nowrap}.kpi span{color:var(--muted);font-size:13px}
-section{padding:26px 0}h2{font-size:26px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin:0 0 6px;font-size:20px}.card p{color:var(--muted);margin:8px 0}
-.tag{display:inline-block;background:var(--chip);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:10px}
-.spec{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px}
-.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-weight:600}
-.list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
-.row{display:flex;justify-content:space-between;gap:18px;padding:16px 20px;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}.row p{margin:2px 0;color:var(--muted);font-size:14px}.row .mono{white-space:nowrap;color:var(--muted)}
-.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.principles div{border-left:3px solid var(--accent);padding:4px 0 4px 16px}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 44px;color:var(--muted);font-size:14px}
-.loop{margin:18px 0 0;max-width:760px;width:100%;height:auto;color:var(--accent)}
-@media(max-width:560px){header{padding-top:40px}.row{flex-direction:column;gap:4px}}
-.starhist{aspect-ratio:2/1;background:var(--chip);border-radius:10px;overflow:hidden;margin-top:14px}.starhist img{width:100%;height:100%;object-fit:contain;display:block}
+:root{--bg:#fbfcfa;--surface:#fff;--ink:#17202b;--body:#2c3846;--muted:#4b5a6a;--line:#dde4ea;--accent:#0f766e;--accent2:#2563eb;--chip:#edf4f2;--soft:#f2f6f4;--shadow:0 10px 30px rgba(23,32,43,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--surface:#151b24;--ink:#eef3f8;--body:#d5dde6;--muted:#aeb9c6;--line:#2a3442;--accent:#2dd4bf;--accent2:#7db3ff;--chip:#14322e;--soft:#121a22;--shadow:none}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--body);font:400 17px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+strong,b{color:var(--ink)} .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navin{max-width:1120px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:26px}.brand{font-weight:700;color:var(--ink);font-size:18px;letter-spacing:.01em}.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:22px;margin-left:auto;font-size:15px}.navlinks a{color:var(--body)}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;padding:76px 0 54px}
+.eyebrow{color:var(--accent);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:0 0 14px}
+h1{color:var(--ink);font-size:clamp(38px,5.4vw,60px);line-height:1.16;letter-spacing:-.015em;margin:0 0 20px;font-weight:720}
+.lede{font-size:19px;line-height:1.8;color:var(--body);max-width:34em;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-block;padding:12px 22px;border:1.5px solid var(--accent);border-radius:10px;font-weight:600;font-size:16px}
+.btn.primary{background:var(--accent);color:#fff}@media(prefers-color-scheme:dark){.btn.primary{color:#04231e}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px 20px 12px;color:var(--muted)}
+.panel figcaption{font-size:13.5px;line-height:1.6;padding:8px 4px 6px}.viz{width:100%;height:auto;display:block;color:var(--muted)}
+.ax{font:12.5px ui-monospace,Menlo,monospace;fill:var(--muted)}.cell{font:600 15px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:6px 0 10px}
+.kpi{background:var(--soft);border-radius:16px;padding:22px 20px}.kpi b{display:block;font-size:34px;line-height:1.15;color:var(--ink);font-weight:720}.kpi span{display:block;margin-top:6px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+section{padding:58px 0 8px}h2{color:var(--ink);font-size:31px;line-height:1.3;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:42em;margin:0 0 28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card h3{color:var(--ink);font-size:21px;line-height:1.4;margin:12px 0 8px}.card p{margin:0 0 14px}
+.tag{align-self:flex-start;background:var(--chip);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.card .viz{margin-top:2px}.spec{border-top:1px solid var(--line);padding-top:14px;margin-top:auto;font-size:14.5px;line-height:1.65;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-weight:600;font-size:15.5px}
+.starhist{aspect-ratio:2/1;background:var(--soft);border-radius:12px;overflow:hidden;margin-top:16px}.starhist img{width:100%;height:100%;object-fit:contain;display:block}
+.icon{width:44px;height:44px;border-radius:12px;background:var(--chip);display:grid;place-items:center;color:var(--accent)}
+.icon svg{width:26px;height:26px}
+.rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.repo{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.repo h3{margin:0;font-size:17.5px;line-height:1.45}.repo p{margin:8px 0 14px;font-size:15.5px;line-height:1.7;color:var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:13px;color:var(--muted)}
+.rank{float:right;color:var(--accent);font-weight:700}
+.cover{border-radius:16px;padding:30px;color:#fff;min-height:168px;display:flex;flex-direction:column;justify-content:flex-end}
+.cover.paper{background:linear-gradient(135deg,#0f766e,#134e4a)}.cover.blog{background:linear-gradient(135deg,#2563eb,#1e3a8a)}
+.cover .big{font-size:30px;font-weight:720;line-height:1.3;color:#fff}.cover p{color:#e6f2ef;margin:8px 0 0}
+.writing .links{margin-top:16px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.principle{border-top:3px solid var(--accent);padding-top:16px}.principle .no{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.1em}
+.principle h3{color:var(--ink);font-size:19px;margin:6px 0}.principle p{margin:0;color:var(--body)}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 52px;color:var(--muted);font-size:14.5px;line-height:1.7}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:34px;padding:48px 0 40px}.grid3,.principles{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.navlinks{gap:14px;font-size:14px}.navlinks .hideS{display:none}h2{font-size:27px}body{font-size:16.5px}}
 </style>
 </head>
 <body>
+<nav><div class="navin"><a class="brand" href="../zh/">ai4ic<span>.</span></a><div class="navlinks"><a href="#flagships" class="">旗舰项目</a><a href="#research" class="">研究方向</a><a href="#projects" class="">推荐项目</a><a href="#writing" class="hideS">论文与文章</a><a href="#principles" class="hideS">原则</a><a href="https://github.com/ai4icer">GitHub</a><a href="../en/" onclick="try{localStorage.setItem('lang','en')}catch(e){}">English</a></div></div></nav>
 <div class="wrap">
-<header>
-<div class="eyebrow">ai4ic · 开源芯片设计基础设施 · <a href="../en/" onclick="localStorage.setItem('lang','en')">English</a></div>
-<h1>集成电路设计 × AI 智能体</h1>
-<p class="lede"><strong>面向锁相环（PLL）、模拟电路设计与证据优先 AI 智能体的开源基础设施。</strong>公开数据集、行为级模型与芯片设计智能体技能——每个数字可追溯，每条结论可核对出处。</p>
-<svg class="loop" viewBox="0 0 760 92" role="img" aria-label="锁相环结构框图">
-<g fill="none" stroke="currentColor" stroke-width="1.6">
-<rect x="8" y="28" width="86" height="36" rx="6"/><rect x="150" y="28" width="86" height="36" rx="6"/>
-<rect x="292" y="28" width="110" height="36" rx="6"/><rect x="458" y="28" width="86" height="36" rx="6"/>
-<rect x="600" y="28" width="86" height="36" rx="6"/>
-<path d="M94 46h56M236 46h56M402 46h56M544 46h56M686 46h52M738 46v34H643v-16"/>
-</g>
-<g fill="currentColor" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle">
-<text x="51" y="51">REF</text><text x="193" y="51">PFD+CP</text><text x="347" y="51">LOOP FILTER</text>
-<text x="501" y="51">VCO/DCO</text><text x="643" y="51">÷N</text><text x="724" y="38">OUT</text>
-</g></svg>
+<header class="hero">
+<div>
+<p class="eyebrow">ai4ic · 开源芯片设计基础设施</p>
+<h1>集成电路设计<br>× AI 智能体</h1>
+<p class="lede">面向<strong>锁相环（PLL）</strong>、<strong>模拟电路设计</strong>与<strong>证据优先 AI 智能体</strong>的开源基础设施。公开数据集、行为级模型与芯片设计技能——每个数字可追溯，每条结论可核对出处。</p>
 <div class="cta">
 <a class="btn primary" href="https://ai4icer.github.io/phase-locked-loop-survey/">探索 PLL Atlas 锁相环图谱</a>
 <a class="btn" href="https://github.com/ai4icer">GitHub 开源项目</a>
 <a class="btn" href="https://ai4icer.github.io/blog/">IC 与 AI 笔记</a>
 </div>
-<div class="kpis">
-<div class="kpi"><b class="mono">1,295</b><span>已发表设计收录</span></div>
-<div class="kpi"><b class="mono">1,205 + 90</b><span>硅基锁相环 + 压控振荡器</span></div>
-<div class="kpi"><b class="mono">11</b><span>芯片设计智能体技能</span></div>
-<div class="kpi"><b class="mono">208 fs</b><span>ADPLL 模型工作点（非流片实测）</span></div>
-<div class="kpi"><b class="mono">每周</b><span>PLL Atlas 数据更新</span></div>
 </div>
+<figure class="panel" style="margin:0"><svg viewBox="0 0 520 300" role="img" aria-label="Power versus jitter scatter schematic" class="viz">
+<g fill="none" stroke="currentColor" opacity=".18"><path d="M40 18V260H490"/><path d="M40 114H490M40 198H490M187 18V260M354 18V260"/></g>
+<path d="M52 248 L472 30" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 5" fill="none" opacity=".8"/>
+<circle cx="246" cy="113" r="3.2" fill="#0f766e" opacity=".72"/><circle cx="250" cy="137" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="174" cy="104" r="2.2" fill="#d97706" opacity=".72"/><circle cx="394" cy="173" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="386" cy="174" r="2.2" fill="#db2777" opacity=".72"/><circle cx="317" cy="149" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="94" cy="45" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="329" cy="146" r="2.2" fill="#d97706" opacity=".72"/><circle cx="91" cy="113" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="178" cy="113" r="3.2" fill="#db2777" opacity=".72"/><circle cx="307" cy="152" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="330" cy="177" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="307" cy="140" r="2.2" fill="#d97706" opacity=".72"/><circle cx="203" cy="64" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="334" cy="129" r="2.2" fill="#db2777" opacity=".72"/><circle cx="207" cy="131" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="237" cy="126" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="342" cy="157" r="2.2" fill="#d97706" opacity=".72"/><circle cx="226" cy="144" r="3.2" fill="#7c3aed" opacity=".72"/><circle cx="218" cy="83" r="2.2" fill="#db2777" opacity=".72"/><circle cx="187" cy="97" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="320" cy="195" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="279" cy="105" r="2.2" fill="#d97706" opacity=".72"/><circle cx="62" cy="64" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="263" cy="155" r="2.2" fill="#db2777" opacity=".72"/><circle cx="328" cy="160" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="116" cy="54" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="346" cy="140" r="3.2" fill="#d97706" opacity=".72"/><circle cx="430" cy="188" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="287" cy="177" r="2.2" fill="#db2777" opacity=".72"/><circle cx="340" cy="180" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="225" cy="152" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="169" cy="111" r="2.2" fill="#d97706" opacity=".72"/><circle cx="413" cy="245" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="117" cy="70" r="2.2" fill="#db2777" opacity=".72"/><circle cx="430" cy="183" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="69" cy="125" r="3.2" fill="#2563eb" opacity=".72"/><circle cx="313" cy="172" r="2.2" fill="#d97706" opacity=".72"/><circle cx="153" cy="65" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="393" cy="180" r="2.2" fill="#db2777" opacity=".72"/><circle cx="301" cy="136" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="446" cy="188" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="330" cy="145" r="2.2" fill="#d97706" opacity=".72"/><circle cx="105" cy="38" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="377" cy="163" r="2.2" fill="#db2777" opacity=".72"/><circle cx="62" cy="73" r="3.2" fill="#0f766e" opacity=".72"/><circle cx="365" cy="221" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="254" cy="103" r="2.2" fill="#d97706" opacity=".72"/><circle cx="132" cy="40" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="334" cy="165" r="2.2" fill="#db2777" opacity=".72"/><circle cx="309" cy="134" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="287" cy="112" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="203" cy="121" r="2.2" fill="#d97706" opacity=".72"/><circle cx="387" cy="180" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="179" cy="76" r="3.2" fill="#db2777" opacity=".72"/><circle cx="432" cy="211" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="125" cy="84" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="258" cy="139" r="2.2" fill="#d97706" opacity=".72"/><circle cx="426" cy="224" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="410" cy="224" r="2.2" fill="#db2777" opacity=".72"/><circle cx="189" cy="88" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="396" cy="162" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="311" cy="148" r="2.2" fill="#d97706" opacity=".72"/><circle cx="290" cy="129" r="3.2" fill="#7c3aed" opacity=".72"/><circle cx="255" cy="123" r="2.2" fill="#db2777" opacity=".72"/><circle cx="336" cy="162" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="357" cy="155" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="472" cy="206" r="2.2" fill="#d97706" opacity=".72"/><circle cx="228" cy="130" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="273" cy="113" r="2.2" fill="#db2777" opacity=".72"/><circle cx="238" cy="113" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="472" cy="245" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="153" cy="84" r="3.2" fill="#d97706" opacity=".72"/><circle cx="317" cy="148" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="227" cy="102" r="2.2" fill="#db2777" opacity=".72"/><circle cx="304" cy="163" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="472" cy="205" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="214" cy="117" r="2.2" fill="#d97706" opacity=".72"/><circle cx="250" cy="130" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="62" cy="69" r="2.2" fill="#db2777" opacity=".72"/><circle cx="383" cy="211" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="267" cy="109" r="3.2" fill="#2563eb" opacity=".72"/><circle cx="366" cy="134" r="2.2" fill="#d97706" opacity=".72"/><circle cx="90" cy="76" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="237" cy="107" r="2.2" fill="#db2777" opacity=".72"/><circle cx="392" cy="245" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="392" cy="222" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="348" cy="206" r="2.2" fill="#d97706" opacity=".72"/><circle cx="293" cy="113" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="258" cy="126" r="2.2" fill="#db2777" opacity=".72"/><text x="508" y="292" text-anchor="end" class="ax">Power (mW) →</text><text x="8" y="16" class="ax">Jitter (fs) ↑</text><text x="430" y="34" class="ax" fill="#0f766e">FoM −250 dB</text></svg><figcaption>PLL Atlas 示意散点：功耗—抖动平面与 FoM 对角线。真实交互图见在线探索页。</figcaption></figure>
 </header>
+<div class="kpis"><div class="kpi"><b class="mono">1,295</b><span>已发表设计收录<br>1,205 颗锁相环 + 90 个 VCO</span></div><div class="kpi"><b class="mono">11</b><span>芯片设计智能体技能<br>证据优先操作手册</span></div><div class="kpi"><b class="mono">208 fs</b><span>ADPLL 模型工作点<br>模型结果，非流片实测</span></div><div class="kpi"><b class="mono">每周</b><span>PLL Atlas 数据更新<br>数据集与图表同步刷新</span></div></div>
 
-<section>
-<h2>旗舰开源项目</h2>
-<p class="sub">先看可直接使用的成果——数据、模型与校验工具。</p>
-<div class="grid">
-<article class="card"><span class="tag">数据集 · 在线探索</span>
-<h3>🗺️ PLL Atlas</h3><p><em>把每一颗硅基锁相环放上同一张图。</em>功耗—抖动交互散点图、FoM 对角线、架构族分类、杂散分析，以及「与你的设计对比」百分位工具。</p>
-<div class="spec mono">1,205 颗锁相环 + 90 个 VCO · 2003–2026 · 13 个 IEEE 会议期刊 · FoM 统一重算 · 每周更新</div>
-<div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/">在线探索 →</a><a href="https://github.com/ai4icer/phase-locked-loop-survey">数据集与代码</a><a href="https://ai4icer.github.io/phase-locked-loop-survey/survey.html">调研图表</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/phase-locked-loop-survey&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/phase-locked-loop-survey&amp;type=Date" alt="phase-locked-loop-survey 的 Star 趋势图" onerror="this.closest('.starhist').style.display='none'"></a></div></article>
+<section id="flagships">
+<h2>旗舰开源项目</h2><p class="sub">先看可直接使用的成果：数据、模型与校验工具。每张卡片尾部附 Star 趋势图。</p>
+<div class="grid3"><article class="card"><span class="tag">数据集 · 在线探索</span><h3>PLL Atlas</h3><svg viewBox="0 0 520 300" role="img" aria-label="Power versus jitter scatter schematic" class="viz">
+<g fill="none" stroke="currentColor" opacity=".18"><path d="M40 18V260H490"/><path d="M40 114H490M40 198H490M187 18V260M354 18V260"/></g>
+<path d="M52 248 L472 30" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 5" fill="none" opacity=".8"/>
+<circle cx="142" cy="76" r="3.2" fill="#0f766e" opacity=".72"/><circle cx="381" cy="193" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="130" cy="84" r="2.2" fill="#d97706" opacity=".72"/><circle cx="326" cy="128" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="143" cy="121" r="2.2" fill="#db2777" opacity=".72"/><circle cx="350" cy="155" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="440" cy="176" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="263" cy="141" r="2.2" fill="#d97706" opacity=".72"/><circle cx="472" cy="222" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="189" cy="135" r="3.2" fill="#db2777" opacity=".72"/><circle cx="284" cy="138" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="237" cy="125" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="303" cy="131" r="2.2" fill="#d97706" opacity=".72"/><circle cx="392" cy="178" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="81" cy="44" r="2.2" fill="#db2777" opacity=".72"/><circle cx="121" cy="83" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="115" cy="76" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="190" cy="99" r="2.2" fill="#d97706" opacity=".72"/><circle cx="472" cy="216" r="3.2" fill="#7c3aed" opacity=".72"/><circle cx="365" cy="208" r="2.2" fill="#db2777" opacity=".72"/><circle cx="243" cy="108" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="264" cy="124" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="285" cy="169" r="2.2" fill="#d97706" opacity=".72"/><circle cx="335" cy="183" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="472" cy="228" r="2.2" fill="#db2777" opacity=".72"/><circle cx="348" cy="166" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="377" cy="194" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="382" cy="183" r="3.2" fill="#d97706" opacity=".72"/><circle cx="410" cy="174" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="289" cy="164" r="2.2" fill="#db2777" opacity=".72"/><circle cx="357" cy="157" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="451" cy="216" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="334" cy="147" r="2.2" fill="#d97706" opacity=".72"/><circle cx="305" cy="144" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="294" cy="161" r="2.2" fill="#db2777" opacity=".72"/><circle cx="164" cy="106" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="338" cy="122" r="3.2" fill="#2563eb" opacity=".72"/><circle cx="380" cy="150" r="2.2" fill="#d97706" opacity=".72"/><circle cx="358" cy="152" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="294" cy="125" r="2.2" fill="#db2777" opacity=".72"/><circle cx="466" cy="221" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="199" cy="56" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="300" cy="122" r="2.2" fill="#d97706" opacity=".72"/><circle cx="368" cy="204" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="472" cy="167" r="2.2" fill="#db2777" opacity=".72"/><circle cx="293" cy="125" r="3.2" fill="#0f766e" opacity=".72"/><circle cx="288" cy="166" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="262" cy="123" r="2.2" fill="#d97706" opacity=".72"/><circle cx="395" cy="165" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="280" cy="104" r="2.2" fill="#db2777" opacity=".72"/><circle cx="192" cy="85" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="394" cy="192" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="81" cy="87" r="2.2" fill="#d97706" opacity=".72"/><circle cx="300" cy="134" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="441" cy="229" r="3.2" fill="#db2777" opacity=".72"/><circle cx="274" cy="120" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="257" cy="194" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="361" cy="110" r="2.2" fill="#d97706" opacity=".72"/><circle cx="382" cy="204" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="229" cy="114" r="2.2" fill="#db2777" opacity=".72"/><circle cx="472" cy="198" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="286" cy="101" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="265" cy="85" r="2.2" fill="#d97706" opacity=".72"/><circle cx="200" cy="122" r="3.2" fill="#7c3aed" opacity=".72"/><circle cx="352" cy="130" r="2.2" fill="#db2777" opacity=".72"/><circle cx="345" cy="157" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="77" cy="80" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="208" cy="126" r="2.2" fill="#d97706" opacity=".72"/><circle cx="337" cy="171" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="359" cy="168" r="2.2" fill="#db2777" opacity=".72"/></svg><p>把每一颗硅基锁相环放上同一张图。功耗—抖动交互散点、FoM 对角线、架构族分类、杂散分析，以及「与你的设计对比」百分位工具。</p><div class="spec">1,205 颗锁相环 + 90 个 VCO · 2003–2026 · 13 个 IEEE 会议期刊 · FoM 统一重算 · 每周更新</div><div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/">在线探索 →</a><a href="https://github.com/ai4icer/phase-locked-loop-survey">数据集与代码</a><a href="https://ai4icer.github.io/phase-locked-loop-survey/survey.html">调研图表</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/phase-locked-loop-survey&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/phase-locked-loop-survey&amp;type=Date" alt="phase-locked-loop-survey 的 Star 趋势图" onerror="this.closest('.starhist').style.display='none'"></a></div></article><article class="card"><span class="tag">行为级模型</span><h3>ADPLL Lab</h3><svg viewBox="0 0 520 300" role="img" aria-label="Phase noise curve schematic" class="viz">
+<g fill="none" stroke="currentColor" opacity=".18"><path d="M44 24V252H486"/><path d="M44 96H486M44 172H486M190 24V252M338 24V252"/></g>
+<polyline points="44,66 55,75 66,83 76,91 87,98 98,105 108,112 119,119 130,125 141,132 152,139 162,146 173,152 184,159 194,165 205,171 216,177 227,182 238,186 248,190 259,193 270,196 280,198 291,199 302,199 313,199 324,199 334,198 345,197 356,196 366,195 377,194 388,194 399,193 410,193 420,194 431,195 442,196 452,198 463,200 474,203" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<path d="M44 226 C180 214 330 196 486 188" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="8" y="20" class="ax">dBc/Hz</text><text x="486" y="282" text-anchor="end" class="ax">Offset frequency →</text>
+<text x="330" y="112" class="ax" fill="#2563eb">ADPLL output</text><text x="330" y="214" class="ax" fill="#b45309">Reference</text>
+<circle cx="300" cy="132" r="5" fill="#2563eb"/><text x="312" y="128" class="ax">208 fs (model)</text></svg><p>分数分频全数字锁相环，开源建模。纯 Python 行为模型含 TDC/DCO 非理想因素与蒙特卡洛，附 SystemVerilog / Verilog-AMS 等效模型。</p><div class="spec">208 fs 默认工作点——模型结果，非流片实测 · DOI 10.5281/zenodo.25221871</div><div class="links"><a href="https://github.com/ai4icer/adpll-modeling">代码仓库 →</a><a href="https://doi.org/10.5281/zenodo.25221871">DOI</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/adpll-modeling&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/adpll-modeling&amp;type=Date" alt="adpll-modeling 的 Star 趋势图" onerror="this.closest('.starhist').style.display='none'"></a></div></article><article class="card"><span class="tag">智能体技能 · 校验工具</span><h3>IC Skill Shelf</h3><svg viewBox="0 0 520 300" role="img" aria-label="Skill matrix" class="viz"><g><rect x="18" y="20" width="108" height="62" rx="12" fill="#0f766e" opacity=".13"/><rect x="18" y="20" width="108" height="62" rx="12" fill="none" stroke="#0f766e" opacity=".55"/><circle cx="38" cy="40" r="5" fill="#0f766e"/><text x="72" y="62" text-anchor="middle" class="cell">RTL</text></g><g><rect x="142" y="20" width="108" height="62" rx="12" fill="#2563eb" opacity=".13"/><rect x="142" y="20" width="108" height="62" rx="12" fill="none" stroke="#2563eb" opacity=".55"/><circle cx="162" cy="40" r="5" fill="#2563eb"/><text x="196" y="62" text-anchor="middle" class="cell">锁相环</text></g><g><rect x="266" y="20" width="108" height="62" rx="12" fill="#7c3aed" opacity=".13"/><rect x="266" y="20" width="108" height="62" rx="12" fill="none" stroke="#7c3aed" opacity=".55"/><circle cx="286" cy="40" r="5" fill="#7c3aed"/><text x="320" y="62" text-anchor="middle" class="cell">模拟</text></g><g><rect x="390" y="20" width="108" height="62" rx="12" fill="#d97706" opacity=".13"/><rect x="390" y="20" width="108" height="62" rx="12" fill="none" stroke="#d97706" opacity=".55"/><circle cx="410" cy="40" r="5" fill="#d97706"/><text x="444" y="62" text-anchor="middle" class="cell">版图</text></g><g><rect x="18" y="102" width="108" height="62" rx="12" fill="#0f766e" opacity=".13"/><rect x="18" y="102" width="108" height="62" rx="12" fill="none" stroke="#0f766e" opacity=".55"/><circle cx="38" cy="122" r="5" fill="#0f766e"/><text x="72" y="144" text-anchor="middle" class="cell">Virtuoso</text></g><g><rect x="142" y="102" width="108" height="62" rx="12" fill="#2563eb" opacity=".13"/><rect x="142" y="102" width="108" height="62" rx="12" fill="none" stroke="#2563eb" opacity=".55"/><circle cx="162" cy="122" r="5" fill="#2563eb"/><text x="196" y="144" text-anchor="middle" class="cell">射频</text></g><g><rect x="266" y="102" width="108" height="62" rx="12" fill="#7c3aed" opacity=".13"/><rect x="266" y="102" width="108" height="62" rx="12" fill="none" stroke="#7c3aed" opacity=".55"/><circle cx="286" cy="122" r="5" fill="#7c3aed"/><text x="320" y="144" text-anchor="middle" class="cell">验证</text></g><g><rect x="390" y="102" width="108" height="62" rx="12" fill="#d97706" opacity=".13"/><rect x="390" y="102" width="108" height="62" rx="12" fill="none" stroke="#d97706" opacity=".55"/><circle cx="410" cy="122" r="5" fill="#d97706"/><text x="444" y="144" text-anchor="middle" class="cell">论文</text></g><g><rect x="18" y="184" width="108" height="62" rx="12" fill="#0f766e" opacity=".13"/><rect x="18" y="184" width="108" height="62" rx="12" fill="none" stroke="#0f766e" opacity=".55"/><circle cx="38" cy="204" r="5" fill="#0f766e"/><text x="72" y="226" text-anchor="middle" class="cell">FoM</text></g><g><rect x="142" y="184" width="108" height="62" rx="12" fill="#2563eb" opacity=".13"/><rect x="142" y="184" width="108" height="62" rx="12" fill="none" stroke="#2563eb" opacity=".55"/><circle cx="162" cy="204" r="5" fill="#2563eb"/><text x="196" y="226" text-anchor="middle" class="cell">杂散</text></g><g><rect x="266" y="184" width="108" height="62" rx="12" fill="#7c3aed" opacity=".13"/><rect x="266" y="184" width="108" height="62" rx="12" fill="none" stroke="#7c3aed" opacity=".55"/><circle cx="286" cy="204" r="5" fill="#7c3aed"/><text x="320" y="226" text-anchor="middle" class="cell">抖动</text></g><g><rect x="390" y="184" width="108" height="62" rx="12" fill="#d97706" opacity=".13"/><rect x="390" y="184" width="108" height="62" rx="12" fill="none" stroke="#d97706" opacity=".55"/><circle cx="410" cy="204" r="5" fill="#d97706"/><text x="444" y="226" text-anchor="middle" class="cell">CI</text></g></svg><p>面向芯片设计的智能体技能库。证据优先的操作手册（适配 Claude Code / Codex），附确定性锁相环/模拟电路校验工具（CLI + MCP）。</p><div class="spec">11 个技能 · 相位噪声→抖动 · 杂散掩模 · FoM · 结论核验 · 22 个离线测试</div><div class="links"><a href="https://github.com/ai4icer/ic-design-agent-skills">芯片设计技能 →</a><a href="https://github.com/ai4icer/analog-agent-skills">模拟校验工具</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/ic-design-agent-skills&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/ic-design-agent-skills&amp;type=Date" alt="ic-design-agent-skills 的 Star 趋势图" onerror="this.closest('.starhist').style.display='none'"></a></div></article></div>
+</section>
 
-<article class="card"><span class="tag">行为级模型</span>
-<h3>🔬 ADPLL Lab</h3><p><em>分数分频全数字锁相环，开源建模。</em>纯 Python 行为模型，含 TDC/DCO 非理想因素与蒙特卡洛，附 SystemVerilog / Verilog-AMS 等效模型。</p>
-<div class="spec mono">208 fs 默认工作点——模型结果，非流片实测 · DOI 10.5281/zenodo.25221871</div>
-<div class="links"><a href="https://github.com/ai4icer/adpll-modeling">代码仓库 →</a><a href="https://doi.org/10.5281/zenodo.25221871">DOI</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/adpll-modeling&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/adpll-modeling&amp;type=Date" alt="adpll-modeling 的 Star 趋势图" onerror="this.closest('.starhist').style.display='none'"></a></div></article>
+<section id="research">
+<h2>研究方向</h2><p class="sub">三条主线互相咬合：电路问题、智能体方法、证据纪律。</p>
+<div class="grid3"><article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4"/><circle cx="12" cy="12" r="2.4"/></svg></div><h3>锁相环 PLL</h3><p>电荷泵锁相环、全数字锁相环、亚采样与注入锁定架构；抖动、杂散与 FoM 均标注积分带宽。</p></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V3.5M14 7V3.5M10 20.5V17M14 20.5V17M7 10H3.5M7 14H3.5M20.5 10H17M20.5 14H17"/></svg></div><h3>模拟 / 射频 × AI 智能体</h3><p>器件尺寸设计、版图签核、Virtuoso 工作流，以及让设计智能体保持诚实的确定性校验工具。</p></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12.5l5 5L20 6.5"/><path d="M4 19.5h16" opacity=".45"/></svg></div><h3>证据优先的工程方法</h3><p>流片实测、仿真与估算绝不混口径；缺失数据标注 NR，绝不填零。</p></article></div>
+</section>
 
-<article class="card"><span class="tag">智能体技能 · 校验工具</span>
-<h3>🧰 IC Skill Shelf</h3><p><em>面向芯片设计的智能体技能库。</em>证据优先的操作手册（适配 Claude Code / Codex），附确定性锁相环/模拟电路校验工具（CLI + MCP）。</p>
-<div class="spec mono">11 个技能 · 相位噪声→抖动 · 杂散掩模 · FoM · 结论核验 · 22 个离线测试</div>
-<div class="links"><a href="https://github.com/ai4icer/ic-design-agent-skills">芯片设计技能 →</a><a href="https://github.com/ai4icer/analog-agent-skills">模拟校验工具</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/ic-design-agent-skills&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/ic-design-agent-skills&amp;type=Date" alt="ic-design-agent-skills 的 Star 趋势图" onerror="this.closest('.starhist').style.display='none'"></a></div></article>
+<section id="projects">
+<h2>推荐项目</h2><p class="sub">按 Star 数排序、同星按最近更新优先。从你的需求出发：给锁相环做对标、建环路模型，或给智能体提供可信校验。</p>
+<div class="rec"><article class="repo"><span class="rank mono">#1</span><h3><a href="https://github.com/ai4icer/ic-design-agent-skills">ic-design-agent-skills</a></h3><p>11 个芯片设计智能体技能：RTL/验证、模拟/射频、版图签核、Virtuoso 与论文研究。</p>
+<div class="chips"><span class="chip mono">★ 6</span><span class="chip">更新 2026-12-28</span><span class="chip">Python</span><span class="chip">11 个技能</span><a class="chip" href="https://star-history.com/#ai4icer/ic-design-agent-skills&amp;Date">★ history</a></div></article>
+<article class="repo"><span class="rank mono">#2</span><h3><a href="https://github.com/ai4icer/adpll-modeling">adpll-modeling</a></h3><p>纯 Python 分数分频全数字锁相环行为模型，含非理想因素与蒙特卡洛。</p>
+<div class="chips"><span class="chip mono">★ 6</span><span class="chip">更新 2026-12-28</span><span class="chip">Python</span><span class="chip">208 fs 模型</span><a class="chip" href="https://star-history.com/#ai4icer/adpll-modeling&amp;Date">★ history</a></div></article>
+<article class="repo"><span class="rank mono">#3</span><h3><a href="https://github.com/ai4icer/arxiv-paper-digest">arxiv-paper-digest</a></h3><p>把每日 arXiv 论文洪流变成排序好的阅读清单。</p>
+<div class="chips"><span class="chip mono">★ 1</span><span class="chip">更新 2026-12-28</span><span class="chip">Python</span><span class="chip">纯 Python</span><a class="chip" href="https://star-history.com/#ai4icer/arxiv-paper-digest&amp;Date">★ history</a></div></article>
+<article class="repo"><span class="rank mono">#4</span><h3><a href="https://github.com/ai4icer/phase-locked-loop-survey">phase-locked-loop-survey</a></h3><p>PLL Atlas 背后的持续更新数据集：逐行核实、FoM 重算与综述论文。</p>
+<div class="chips"><span class="chip mono">★ 1</span><span class="chip">更新 2026-12-28</span><span class="chip">Python</span><span class="chip">1,295 个设计</span><a class="chip" href="https://star-history.com/#ai4icer/phase-locked-loop-survey&amp;Date">★ history</a></div></article>
+<article class="repo"><span class="rank mono">#5</span><h3><a href="https://github.com/ai4icer/analog-agent-skills">analog-agent-skills</a></h3><p>面向智能体与 CI 的确定性锁相环/模拟校验工具，CLI + MCP。</p>
+<div class="chips"><span class="chip mono">★ 1</span><span class="chip">更新 2026-12-28</span><span class="chip">Python</span><span class="chip">22 个测试</span><a class="chip" href="https://star-history.com/#ai4icer/analog-agent-skills&amp;Date">★ history</a></div></article>
+<article class="repo"><span class="rank mono">#6</span><h3><a href="https://github.com/ai4icer/deepseek-search-skill">deepseek-search-skill</a></h3><p>零依赖搜索客户端与智能体技能：花费闸门、提示词不外泄。</p>
+<div class="chips"><span class="chip mono">★ 0</span><span class="chip">更新 2026-12-28</span><span class="chip">Python</span><span class="chip">单文件</span><a class="chip" href="https://star-history.com/#ai4icer/deepseek-search-skill&amp;Date">★ history</a></div></article>
+<article class="repo"><span class="rank mono">#7</span><h3><a href="https://ai4icer.github.io/blog/">blog</a></h3><p>锁相环/全数字锁相环、模拟电路设计与 AI 工具笔记。</p>
+<div class="chips"><span class="chip mono">★ 0</span><span class="chip">更新 2026-12-26</span><span class="chip">HTML</span><span class="chip">博客</span></div></article></div>
+</section>
+
+<section id="writing" class="writing">
+<h2>论文与文章</h2><p class="sub">长文沉淀在这里：综述论文给出全景，博客记录过程。</p>
+<div class="grid2">
+<div><div class="cover paper"><div class="big">锁相环调研综述</div><p>论文 · 11 页</p></div><p style="margin:16px 0 0">覆盖 1,205 颗硅基锁相环设计（2003–2026）：FoM 前沿、架构族与报告口径审计。</p><div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/paper/pll-survey.pdf">阅读 PDF →</a></div></div>
+<div><div class="cover blog"><div class="big">IC 与 AI 笔记</div><p>笔记 · 持续更新</p></div><p style="margin:16px 0 0">锁相环/全数字锁相环设计、模拟电路与 AI 智能体工程的工作笔记。</p><div class="links"><a href="https://ai4icer.github.io/blog/">阅读博客 →</a></div></div>
 </div>
 </section>
 
-<section>
-<h2>研究方向</h2>
-<div class="grid">
-<article class="card"><h3>锁相环 PLL</h3><p>电荷泵锁相环、全数字锁相环、亚采样与注入锁定架构；抖动、杂散与 FoM 均标注积分带宽。</p></article>
-<article class="card"><h3>模拟 / 射频 × AI 智能体</h3><p>器件尺寸设计、版图签核、Virtuoso 工作流，以及让设计智能体保持诚实的确定性校验工具。</p></article>
-<article class="card"><h3>证据优先的工程方法</h3><p>流片实测、仿真与估算绝不混口径；缺失数据标注 NR，绝不填零。</p></article>
-</div>
-</section>
-
-<section>
-<h2>推荐项目</h2>
-<p class="sub">按 Star 数排序、同星按最近更新优先。从你的需求出发：给锁相环做对标、建环路模型，或给智能体提供可信校验。</p>
-<div class="list">
-<div class="row"><div><a href="https://github.com/ai4icer/ic-design-agent-skills"><strong>ic-design-agent-skills</strong></a> · <a href="https://star-history.com/#ai4icer/ic-design-agent-skills&amp;Date">★ history</a><p>RTL/验证、模拟/射频、版图签核、Virtuoso 与论文研究手册。· 11 个技能</p></div><span class="mono">★ 6 · 更新 2026-12-28</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/adpll-modeling"><strong>adpll-modeling</strong></a> · <a href="https://star-history.com/#ai4icer/adpll-modeling&amp;Date">★ history</a><p>纯 Python 开源分数分频全数字锁相环行为模型。· 208 fs 模型</p></div><span class="mono">★ 6 · 更新 2026-12-27</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/phase-locked-loop-survey"><strong>phase-locked-loop-survey</strong></a> · <a href="https://star-history.com/#ai4icer/phase-locked-loop-survey&amp;Date">★ history</a><p>PLL Atlas 背后的持续更新调研数据集——逐行核实、FoM 重算与综述论文。· 1,295 个设计</p></div><span class="mono">★ 1 · 更新 2026-12-28</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/arxiv-paper-digest"><strong>arxiv-paper-digest</strong></a> · <a href="https://star-history.com/#ai4icer/arxiv-paper-digest&amp;Date">★ history</a><p>把每日 arXiv 论文洪流变成排序好的阅读清单。· 纯 Python</p></div><span class="mono">★ 1 · 更新 2026-12-27</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/analog-agent-skills"><strong>analog-agent-skills</strong></a> · <a href="https://star-history.com/#ai4icer/analog-agent-skills&amp;Date">★ history</a><p>面向智能体与 CI 的确定性锁相环/模拟校验工具——CLI + MCP。· 22 个测试</p></div><span class="mono">★ 1 · 更新 2026-12-25</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/deepseek-search-skill"><strong>deepseek-search-skill</strong></a> · <a href="https://star-history.com/#ai4icer/deepseek-search-skill&amp;Date">★ history</a><p>零依赖搜索客户端与智能体技能——花费闸门、提示词不外泄。· 单文件</p></div><span class="mono">★ 0 · 更新 2026-12-28</span></div>
-<div class="row"><div><a href="https://ai4icer.github.io/blog/"><strong>blog — IC 与 AI 笔记</strong></a><p>锁相环/全数字锁相环、模拟电路设计与 AI 工具笔记。</p></div><span class="mono">★ 0 · 更新 2026-12-26</span></div>
-</div>
-</section>
-
-<section>
-<h2>论文与文章</h2>
-<div class="grid">
-<article class="card"><span class="tag">论文</span><h3>锁相环调研综述</h3><p>11 页 IEEE 风格综述，覆盖 1,205 颗硅基锁相环设计（2003–2026）：FoM 前沿、架构族与报告口径审计。</p>
-<div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/paper/pll-survey.pdf">阅读 PDF →</a></div></article>
-<article class="card"><span class="tag">笔记</span><h3>IC 与 AI 笔记</h3><p>锁相环/全数字锁相环设计、模拟电路与 AI 智能体工程的工作笔记。</p>
-<div class="links"><a href="https://ai4icer.github.io/blog/">阅读博客 →</a></div></article>
-</div>
-</section>
-
-<section>
-<h2>原则</h2>
-<div class="principles">
-<div><strong>数字必须带条件。</strong><p>每个抖动/FoM 数字旁都标注积分带宽、参考档位与排除项。</p></div>
-<div><strong>NR 不是零。</strong><p>未报告就是未报告；不为图好看而插补数据。</p></div>
-<div><strong>先校验，后结论。</strong><p>网表合法、DRC 干净或退出码为 0，都不等于满足指标。</p></div>
-</div>
+<section id="principles">
+<h2>原则</h2><p class="sub">这个站所有数字背后的三条纪律。</p>
+<div class="principles"><div class="principle"><div class="no">01</div><h3>数字必须带条件</h3><p>每个抖动 / FoM 数字旁都标注积分带宽、参考档位与排除项。</p></div><div class="principle"><div class="no">02</div><h3>NR 不是零</h3><p>未报告就是未报告；不为图好看而插补数据。</p></div><div class="principle"><div class="no">03</div><h3>先校验，后结论</h3><p>网表合法、DRC 干净或退出码为 0，都不等于满足指标。</p></div></div>
 </section>
 
 <footer>
-<p><strong>ai4ic</strong> · <a href="https://github.com/ai4icer">github.com/ai4icer</a> · PLL Atlas 每周更新</p>
-<p>Star 趋势图由 star-history.com 提供。首次访问按 IP 地区自动选择语言；手动切换后会被记住。</p>
-<p>数据 CC-BY 4.0（ETH-EECIS 子集 MIT，Davami &amp; Jang）· 代码 MIT</p>
+<p><strong>ai4ic</strong> · <a href="https://github.com/ai4icer">github.com/ai4icer</a> · PLL Atlas 每周更新</p><p>Star 趋势图由 star-history.com 提供；卡片内图表为示意（schematic）。首次访问按 IP 地区自动选择语言，手动切换后会被记住。</p><p>数据 CC-BY 4.0（ETH-EECIS 子集 MIT，Davami &amp; Jang）· 代码 MIT</p>
 </footer>
 </div>
 </body>
