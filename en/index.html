@@ -3,149 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ai4ic — IC design × AI agents</title>
-<meta name="description" content="Open infrastructure for phase-locked loops, analog design, and evidence-first AI agents. PLL Atlas: 1,205 silicon PLLs + 90 VCOs, updated weekly.">
+<title>ai4ic — Phase-Locked Loops & Analog IC Design × AI Agents</title>
+<meta name="description" content="Open infrastructure for phase-locked loops (PLL), analog IC design, and AI agents. PLL Atlas maps 1,205 silicon PLLs + 90 VCOs, updated weekly, alongside open ADPLL models and agent skills for chip design.">
 <link rel="canonical" href="https://ai4icer.github.io/en/">
 <link rel="alternate" hreflang="zh-CN" href="https://ai4icer.github.io/zh/">
 <link rel="alternate" hreflang="en" href="https://ai4icer.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://ai4icer.github.io/">
-<meta property="og:title" content="ai4ic — IC design × AI agents">
-<meta property="og:description" content="PLL Atlas: 1,205 silicon PLLs + 90 VCOs, ADPLL models, and evidence-first agent skills for analog IC design.">
+<meta property="og:title" content="ai4ic — PLL & Analog IC Design × AI Agents">
+<meta property="og:description" content="PLL Atlas: 1,205 silicon PLLs + 90 VCOs, open ADPLL models, and agent skills for analog IC design.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ai4icer.github.io/en/">
-<meta name="keywords" content="PLL, phase-locked loop, ADPLL, analog IC design, AI agents, open source, jitter, FoM">
+<meta name="keywords" content="PLL,phase-locked loop,ADPLL,analog IC design,AI agents,open source,jitter,phase noise,VCO">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ai4ic — IC design × AI agents","url":"https://ai4icer.github.io/","inLanguage":["en","zh-CN"],"author":{"@type":"Person","name":"ai4ic","url":"https://github.com/ai4icer"}}</script>
 <style>
-:root{--bg:#fafbf9;--surface:#fff;--ink:#0f172a;--muted:#52606f;--line:#dbe2ea;--accent:#0f766e;--accent-ink:#fff;--chip:#eef6f5}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--surface:#151b24;--ink:#e6edf3;--muted:#9aa7b4;--line:#26303d;--accent:#2dd4bf;--accent-ink:#06231f;--chip:#12302c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-header{padding:64px 0 8px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
-h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:10px 0}
-.lede{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:760px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
-.btn{display:inline-block;padding:11px 20px;border:1px solid var(--accent);border-radius:8px;font-weight:600}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:34px 0}
-.kpi{background:var(--surface);padding:18px}.kpi b{display:block;font-size:clamp(21px,2.6vw,28px);white-space:nowrap}.kpi span{color:var(--muted);font-size:13px}
-section{padding:26px 0}h2{font-size:26px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin:0 0 6px;font-size:20px}.card p{color:var(--muted);margin:8px 0}
-.tag{display:inline-block;background:var(--chip);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:10px}
-.spec{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px}
-.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-weight:600}
-.list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
-.row{display:flex;justify-content:space-between;gap:18px;padding:16px 20px;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}.row p{margin:2px 0;color:var(--muted);font-size:14px}.row .mono{white-space:nowrap;color:var(--muted)}
-.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.principles div{border-left:3px solid var(--accent);padding:4px 0 4px 16px}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 44px;color:var(--muted);font-size:14px}
-.loop{margin:18px 0 0;max-width:760px;width:100%;height:auto;color:var(--accent)}
-@media(max-width:560px){header{padding-top:40px}.row{flex-direction:column;gap:4px}}
-.starhist{aspect-ratio:2/1;background:var(--chip);border-radius:10px;overflow:hidden;margin-top:14px}.starhist img{width:100%;height:100%;object-fit:contain;display:block}
+:root{--bg:#fbfcfa;--surface:#fff;--ink:#17202b;--body:#2c3846;--muted:#4b5a6a;--line:#dde4ea;--accent:#0f766e;--accent2:#2563eb;--chip:#edf4f2;--soft:#f2f6f4;--shadow:0 10px 30px rgba(23,32,43,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--surface:#151b24;--ink:#eef3f8;--body:#d5dde6;--muted:#aeb9c6;--line:#2a3442;--accent:#2dd4bf;--accent2:#7db3ff;--chip:#14322e;--soft:#121a22;--shadow:none}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--body);font:400 17px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+strong,b{color:var(--ink)} .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navin{max-width:1120px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:26px}.brand{font-weight:700;color:var(--ink);font-size:18px;letter-spacing:.01em}.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:22px;margin-left:auto;font-size:15px}.navlinks a{color:var(--body)}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;padding:76px 0 54px}
+.eyebrow{color:var(--accent);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:0 0 14px}
+h1{color:var(--ink);font-size:clamp(38px,5.4vw,60px);line-height:1.16;letter-spacing:-.015em;margin:0 0 20px;font-weight:720}
+.lede{font-size:19px;line-height:1.8;color:var(--body);max-width:34em;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-block;padding:12px 22px;border:1.5px solid var(--accent);border-radius:10px;font-weight:600;font-size:16px}
+.btn.primary{background:var(--accent);color:#fff}@media(prefers-color-scheme:dark){.btn.primary{color:#04231e}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px 20px 12px;color:var(--muted)}
+.panel figcaption{font-size:13.5px;line-height:1.6;padding:8px 4px 6px}.viz{width:100%;height:auto;display:block;color:var(--muted)}
+.ax{font:12.5px ui-monospace,Menlo,monospace;fill:var(--muted)}.cell{font:600 15px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:6px 0 10px}
+.kpi{background:var(--soft);border-radius:16px;padding:22px 20px}.kpi b{display:block;font-size:34px;line-height:1.15;color:var(--ink);font-weight:720}.kpi span{display:block;margin-top:6px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+section{padding:58px 0 8px}h2{color:var(--ink);font-size:31px;line-height:1.3;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:42em;margin:0 0 28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card h3{color:var(--ink);font-size:21px;line-height:1.4;margin:12px 0 8px}.card p{margin:0 0 14px}
+.tag{align-self:flex-start;background:var(--chip);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.card .viz{margin-top:2px}.spec{border-top:1px solid var(--line);padding-top:14px;margin-top:auto;font-size:14.5px;line-height:1.65;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-weight:600;font-size:15.5px}
+.starhist{aspect-ratio:2/1;background:var(--soft);border-radius:12px;overflow:hidden;margin-top:16px}.starhist img{width:100%;height:100%;object-fit:contain;display:block}
+.icon{width:44px;height:44px;border-radius:12px;background:var(--chip);display:grid;place-items:center;color:var(--accent)}
+.icon svg{width:26px;height:26px}
+.rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.repo{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.repo h3{margin:0;font-size:17.5px;line-height:1.45}.repo p{margin:8px 0 14px;font-size:15.5px;line-height:1.7;color:var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:13px;color:var(--muted)}
+.rank{float:right;color:var(--accent);font-weight:700}
+.cover{border-radius:16px;padding:30px;color:#fff;min-height:168px;display:flex;flex-direction:column;justify-content:flex-end}
+.cover.paper{background:linear-gradient(135deg,#0f766e,#134e4a)}.cover.blog{background:linear-gradient(135deg,#2563eb,#1e3a8a)}
+.cover .big{font-size:30px;font-weight:720;line-height:1.3;color:#fff}.cover p{color:#e6f2ef;margin:8px 0 0}
+.writing .links{margin-top:16px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.principle{border-top:3px solid var(--accent);padding-top:16px}.principle .no{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.1em}
+.principle h3{color:var(--ink);font-size:19px;margin:6px 0}.principle p{margin:0;color:var(--body)}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 52px;color:var(--muted);font-size:14.5px;line-height:1.7}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:34px;padding:48px 0 40px}.grid3,.principles{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.navlinks{gap:14px;font-size:14px}.navlinks .hideS{display:none}h2{font-size:27px}body{font-size:16.5px}}
 </style>
 </head>
 <body>
+<nav><div class="navin"><a class="brand" href="../en/">ai4ic<span>.</span></a><div class="navlinks"><a href="#flagships" class="">Flagships</a><a href="#research" class="">Research</a><a href="#projects" class="">Projects</a><a href="#writing" class="hideS">Writing</a><a href="#principles" class="hideS">Principles</a><a href="https://github.com/ai4icer">GitHub</a><a href="../zh/" onclick="try{localStorage.setItem('lang','zh')}catch(e){}">中文</a></div></div></nav>
 <div class="wrap">
-<header>
-<div class="eyebrow">ai4ic · Open IC infrastructure · <a href="../zh/" onclick="localStorage.setItem('lang','zh')">中文</a></div>
-<h1>IC design × AI agents</h1>
-<p class="lede"><strong>Open infrastructure for phase-locked loops, analog design, and evidence-first AI agents.</strong> Public datasets, behavioral models, and agent skills for integrated-circuit design — every number traceable, every claim checked against its source.</p>
-<svg class="loop" viewBox="0 0 760 92" role="img" aria-label="Phase-locked loop block diagram">
-<g fill="none" stroke="currentColor" stroke-width="1.6">
-<rect x="8" y="28" width="86" height="36" rx="6"/><rect x="150" y="28" width="86" height="36" rx="6"/>
-<rect x="292" y="28" width="110" height="36" rx="6"/><rect x="458" y="28" width="86" height="36" rx="6"/>
-<rect x="600" y="28" width="86" height="36" rx="6"/>
-<path d="M94 46h56M236 46h56M402 46h56M544 46h56M686 46h52M738 46v34H643v-16"/>
-</g>
-<g fill="currentColor" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle">
-<text x="51" y="51">REF</text><text x="193" y="51">PFD+CP</text><text x="347" y="51">LOOP FILTER</text>
-<text x="501" y="51">VCO/DCO</text><text x="643" y="51">÷N</text><text x="724" y="38">OUT</text>
-</g></svg>
+<header class="hero">
+<div>
+<p class="eyebrow">ai4ic · Open chip-design infrastructure</p>
+<h1>IC design<br>× AI agents</h1>
+<p class="lede">Open infrastructure for <strong>phase-locked loops</strong>, <strong>analog design</strong>, and <strong>evidence-first AI agents</strong> — public datasets, behavioral models, and chip-design skills where every number is traceable and every claim can be checked.</p>
 <div class="cta">
 <a class="btn primary" href="https://ai4icer.github.io/phase-locked-loop-survey/">Explore PLL Atlas</a>
 <a class="btn" href="https://github.com/ai4icer">GitHub projects</a>
-<a class="btn" href="https://ai4icer.github.io/blog/">IC &amp; AI notes</a>
+<a class="btn" href="https://ai4icer.github.io/blog/">IC & AI notes</a>
 </div>
-<div class="kpis">
-<div class="kpi"><b class="mono">1,295</b><span>published designs mapped</span></div>
-<div class="kpi"><b class="mono">1,205 + 90</b><span>silicon PLLs + VCOs</span></div>
-<div class="kpi"><b class="mono">11</b><span>agent skills for IC design</span></div>
-<div class="kpi"><b class="mono">208 fs</b><span>ADPLL model point (not silicon)</span></div>
-<div class="kpi"><b class="mono">weekly</b><span>PLL Atlas data updates</span></div>
 </div>
+<figure class="panel" style="margin:0"><svg viewBox="0 0 520 300" role="img" aria-label="Power versus jitter scatter schematic" class="viz">
+<g fill="none" stroke="currentColor" opacity=".18"><path d="M40 18V260H490"/><path d="M40 114H490M40 198H490M187 18V260M354 18V260"/></g>
+<path d="M52 248 L472 30" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 5" fill="none" opacity=".8"/>
+<circle cx="246" cy="113" r="3.2" fill="#0f766e" opacity=".72"/><circle cx="250" cy="137" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="174" cy="104" r="2.2" fill="#d97706" opacity=".72"/><circle cx="394" cy="173" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="386" cy="174" r="2.2" fill="#db2777" opacity=".72"/><circle cx="317" cy="149" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="94" cy="45" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="329" cy="146" r="2.2" fill="#d97706" opacity=".72"/><circle cx="91" cy="113" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="178" cy="113" r="3.2" fill="#db2777" opacity=".72"/><circle cx="307" cy="152" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="330" cy="177" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="307" cy="140" r="2.2" fill="#d97706" opacity=".72"/><circle cx="203" cy="64" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="334" cy="129" r="2.2" fill="#db2777" opacity=".72"/><circle cx="207" cy="131" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="237" cy="126" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="342" cy="157" r="2.2" fill="#d97706" opacity=".72"/><circle cx="226" cy="144" r="3.2" fill="#7c3aed" opacity=".72"/><circle cx="218" cy="83" r="2.2" fill="#db2777" opacity=".72"/><circle cx="187" cy="97" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="320" cy="195" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="279" cy="105" r="2.2" fill="#d97706" opacity=".72"/><circle cx="62" cy="64" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="263" cy="155" r="2.2" fill="#db2777" opacity=".72"/><circle cx="328" cy="160" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="116" cy="54" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="346" cy="140" r="3.2" fill="#d97706" opacity=".72"/><circle cx="430" cy="188" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="287" cy="177" r="2.2" fill="#db2777" opacity=".72"/><circle cx="340" cy="180" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="225" cy="152" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="169" cy="111" r="2.2" fill="#d97706" opacity=".72"/><circle cx="413" cy="245" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="117" cy="70" r="2.2" fill="#db2777" opacity=".72"/><circle cx="430" cy="183" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="69" cy="125" r="3.2" fill="#2563eb" opacity=".72"/><circle cx="313" cy="172" r="2.2" fill="#d97706" opacity=".72"/><circle cx="153" cy="65" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="393" cy="180" r="2.2" fill="#db2777" opacity=".72"/><circle cx="301" cy="136" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="446" cy="188" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="330" cy="145" r="2.2" fill="#d97706" opacity=".72"/><circle cx="105" cy="38" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="377" cy="163" r="2.2" fill="#db2777" opacity=".72"/><circle cx="62" cy="73" r="3.2" fill="#0f766e" opacity=".72"/><circle cx="365" cy="221" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="254" cy="103" r="2.2" fill="#d97706" opacity=".72"/><circle cx="132" cy="40" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="334" cy="165" r="2.2" fill="#db2777" opacity=".72"/><circle cx="309" cy="134" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="287" cy="112" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="203" cy="121" r="2.2" fill="#d97706" opacity=".72"/><circle cx="387" cy="180" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="179" cy="76" r="3.2" fill="#db2777" opacity=".72"/><circle cx="432" cy="211" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="125" cy="84" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="258" cy="139" r="2.2" fill="#d97706" opacity=".72"/><circle cx="426" cy="224" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="410" cy="224" r="2.2" fill="#db2777" opacity=".72"/><circle cx="189" cy="88" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="396" cy="162" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="311" cy="148" r="2.2" fill="#d97706" opacity=".72"/><circle cx="290" cy="129" r="3.2" fill="#7c3aed" opacity=".72"/><circle cx="255" cy="123" r="2.2" fill="#db2777" opacity=".72"/><circle cx="336" cy="162" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="357" cy="155" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="472" cy="206" r="2.2" fill="#d97706" opacity=".72"/><circle cx="228" cy="130" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="273" cy="113" r="2.2" fill="#db2777" opacity=".72"/><circle cx="238" cy="113" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="472" cy="245" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="153" cy="84" r="3.2" fill="#d97706" opacity=".72"/><circle cx="317" cy="148" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="227" cy="102" r="2.2" fill="#db2777" opacity=".72"/><circle cx="304" cy="163" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="472" cy="205" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="214" cy="117" r="2.2" fill="#d97706" opacity=".72"/><circle cx="250" cy="130" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="62" cy="69" r="2.2" fill="#db2777" opacity=".72"/><circle cx="383" cy="211" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="267" cy="109" r="3.2" fill="#2563eb" opacity=".72"/><circle cx="366" cy="134" r="2.2" fill="#d97706" opacity=".72"/><circle cx="90" cy="76" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="237" cy="107" r="2.2" fill="#db2777" opacity=".72"/><circle cx="392" cy="245" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="392" cy="222" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="348" cy="206" r="2.2" fill="#d97706" opacity=".72"/><circle cx="293" cy="113" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="258" cy="126" r="2.2" fill="#db2777" opacity=".72"/><text x="508" y="292" text-anchor="end" class="ax">Power (mW) →</text><text x="8" y="16" class="ax">Jitter (fs) ↑</text><text x="430" y="34" class="ax" fill="#0f766e">FoM −250 dB</text></svg><figcaption>PLL Atlas schematic: power–jitter plane with FoM diagonals. See the live explorer for the real interactive chart.</figcaption></figure>
 </header>
+<div class="kpis"><div class="kpi"><b class="mono">1,295</b><span>published designs indexed<br>1,205 PLLs + 90 VCOs</span></div><div class="kpi"><b class="mono">11</b><span>agent skills for IC design<br>evidence-first playbooks</span></div><div class="kpi"><b class="mono">208 fs</b><span>ADPLL model operating point<br>model result, not silicon</span></div><div class="kpi"><b class="mono">Weekly</b><span>PLL Atlas data updates<br>dataset and figures refreshed</span></div></div>
 
-<section>
-<h2>Flagship projects</h2>
-<p class="sub">Concrete artifacts first — data, models, and checkers you can run today.</p>
-<div class="grid">
-<article class="card"><span class="tag">DATASET · LIVE EXPLORER</span>
-<h3>🗺️ PLL Atlas</h3><p><em>Every silicon PLL, on one map.</em> Interactive power–jitter scatter with FoM diagonals, architecture families, spur analysis, and a compare-your-design percentile tool.</p>
-<div class="spec mono">1,205 PLLs + 90 VCOs · 2003–2026 · 13 IEEE venues · uniformly recomputed FoM · updated weekly</div>
-<div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/">Live explorer →</a><a href="https://github.com/ai4icer/phase-locked-loop-survey">Dataset &amp; code</a><a href="https://ai4icer.github.io/phase-locked-loop-survey/survey.html">Survey figures</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/phase-locked-loop-survey&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/phase-locked-loop-survey&amp;type=Date" alt="Star history chart for phase-locked-loop-survey" onerror="this.closest('.starhist').style.display='none'"></a></div></article>
+<section id="flagships">
+<h2>Flagship projects</h2><p class="sub">Start with what you can use today: data, models, and checkers. Each card ends with its star-history chart.</p>
+<div class="grid3"><article class="card"><span class="tag">Dataset · Live explorer</span><h3>PLL Atlas</h3><svg viewBox="0 0 520 300" role="img" aria-label="Power versus jitter scatter schematic" class="viz">
+<g fill="none" stroke="currentColor" opacity=".18"><path d="M40 18V260H490"/><path d="M40 114H490M40 198H490M187 18V260M354 18V260"/></g>
+<path d="M52 248 L472 30" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 5" fill="none" opacity=".8"/>
+<circle cx="142" cy="76" r="3.2" fill="#0f766e" opacity=".72"/><circle cx="381" cy="193" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="130" cy="84" r="2.2" fill="#d97706" opacity=".72"/><circle cx="326" cy="128" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="143" cy="121" r="2.2" fill="#db2777" opacity=".72"/><circle cx="350" cy="155" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="440" cy="176" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="263" cy="141" r="2.2" fill="#d97706" opacity=".72"/><circle cx="472" cy="222" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="189" cy="135" r="3.2" fill="#db2777" opacity=".72"/><circle cx="284" cy="138" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="237" cy="125" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="303" cy="131" r="2.2" fill="#d97706" opacity=".72"/><circle cx="392" cy="178" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="81" cy="44" r="2.2" fill="#db2777" opacity=".72"/><circle cx="121" cy="83" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="115" cy="76" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="190" cy="99" r="2.2" fill="#d97706" opacity=".72"/><circle cx="472" cy="216" r="3.2" fill="#7c3aed" opacity=".72"/><circle cx="365" cy="208" r="2.2" fill="#db2777" opacity=".72"/><circle cx="243" cy="108" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="264" cy="124" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="285" cy="169" r="2.2" fill="#d97706" opacity=".72"/><circle cx="335" cy="183" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="472" cy="228" r="2.2" fill="#db2777" opacity=".72"/><circle cx="348" cy="166" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="377" cy="194" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="382" cy="183" r="3.2" fill="#d97706" opacity=".72"/><circle cx="410" cy="174" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="289" cy="164" r="2.2" fill="#db2777" opacity=".72"/><circle cx="357" cy="157" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="451" cy="216" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="334" cy="147" r="2.2" fill="#d97706" opacity=".72"/><circle cx="305" cy="144" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="294" cy="161" r="2.2" fill="#db2777" opacity=".72"/><circle cx="164" cy="106" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="338" cy="122" r="3.2" fill="#2563eb" opacity=".72"/><circle cx="380" cy="150" r="2.2" fill="#d97706" opacity=".72"/><circle cx="358" cy="152" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="294" cy="125" r="2.2" fill="#db2777" opacity=".72"/><circle cx="466" cy="221" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="199" cy="56" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="300" cy="122" r="2.2" fill="#d97706" opacity=".72"/><circle cx="368" cy="204" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="472" cy="167" r="2.2" fill="#db2777" opacity=".72"/><circle cx="293" cy="125" r="3.2" fill="#0f766e" opacity=".72"/><circle cx="288" cy="166" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="262" cy="123" r="2.2" fill="#d97706" opacity=".72"/><circle cx="395" cy="165" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="280" cy="104" r="2.2" fill="#db2777" opacity=".72"/><circle cx="192" cy="85" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="394" cy="192" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="81" cy="87" r="2.2" fill="#d97706" opacity=".72"/><circle cx="300" cy="134" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="441" cy="229" r="3.2" fill="#db2777" opacity=".72"/><circle cx="274" cy="120" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="257" cy="194" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="361" cy="110" r="2.2" fill="#d97706" opacity=".72"/><circle cx="382" cy="204" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="229" cy="114" r="2.2" fill="#db2777" opacity=".72"/><circle cx="472" cy="198" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="286" cy="101" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="265" cy="85" r="2.2" fill="#d97706" opacity=".72"/><circle cx="200" cy="122" r="3.2" fill="#7c3aed" opacity=".72"/><circle cx="352" cy="130" r="2.2" fill="#db2777" opacity=".72"/><circle cx="345" cy="157" r="2.2" fill="#0f766e" opacity=".72"/><circle cx="77" cy="80" r="2.2" fill="#2563eb" opacity=".72"/><circle cx="208" cy="126" r="2.2" fill="#d97706" opacity=".72"/><circle cx="337" cy="171" r="2.2" fill="#7c3aed" opacity=".72"/><circle cx="359" cy="168" r="2.2" fill="#db2777" opacity=".72"/></svg><p>Every silicon PLL, on one map. Interactive power–jitter scatter, FoM diagonals, architecture families, spur analysis, and a compare-your-design percentile tool.</p><div class="spec">1,205 PLLs + 90 VCOs · 2003–2026 · 13 IEEE venues · uniformly recomputed FoM · weekly updates</div><div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/">Live explorer →</a><a href="https://github.com/ai4icer/phase-locked-loop-survey">Dataset & code</a><a href="https://ai4icer.github.io/phase-locked-loop-survey/survey.html">Survey figures</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/phase-locked-loop-survey&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/phase-locked-loop-survey&amp;type=Date" alt="Star history of phase-locked-loop-survey" onerror="this.closest('.starhist').style.display='none'"></a></div></article><article class="card"><span class="tag">Behavioral models</span><h3>ADPLL Lab</h3><svg viewBox="0 0 520 300" role="img" aria-label="Phase noise curve schematic" class="viz">
+<g fill="none" stroke="currentColor" opacity=".18"><path d="M44 24V252H486"/><path d="M44 96H486M44 172H486M190 24V252M338 24V252"/></g>
+<polyline points="44,66 55,75 66,83 76,91 87,98 98,105 108,112 119,119 130,125 141,132 152,139 162,146 173,152 184,159 194,165 205,171 216,177 227,182 238,186 248,190 259,193 270,196 280,198 291,199 302,199 313,199 324,199 334,198 345,197 356,196 366,195 377,194 388,194 399,193 410,193 420,194 431,195 442,196 452,198 463,200 474,203" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<path d="M44 226 C180 214 330 196 486 188" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="8" y="20" class="ax">dBc/Hz</text><text x="486" y="282" text-anchor="end" class="ax">Offset frequency →</text>
+<text x="330" y="112" class="ax" fill="#2563eb">ADPLL output</text><text x="330" y="214" class="ax" fill="#b45309">Reference</text>
+<circle cx="300" cy="132" r="5" fill="#2563eb"/><text x="312" y="128" class="ax">208 fs (model)</text></svg><p>Fractional-N all-digital PLLs, modeled openly. Pure-Python behavioral models with TDC/DCO non-idealities and Monte Carlo, plus SystemVerilog / Verilog-AMS equivalents.</p><div class="spec">208 fs default operating point — model, not silicon · DOI 10.5281/zenodo.25221871</div><div class="links"><a href="https://github.com/ai4icer/adpll-modeling">Repository →</a><a href="https://doi.org/10.5281/zenodo.25221871">DOI</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/adpll-modeling&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/adpll-modeling&amp;type=Date" alt="Star history of adpll-modeling" onerror="this.closest('.starhist').style.display='none'"></a></div></article><article class="card"><span class="tag">Agent skills · Checkers</span><h3>IC Skill Shelf</h3><svg viewBox="0 0 520 300" role="img" aria-label="Skill matrix" class="viz"><g><rect x="18" y="20" width="108" height="62" rx="12" fill="#0f766e" opacity=".13"/><rect x="18" y="20" width="108" height="62" rx="12" fill="none" stroke="#0f766e" opacity=".55"/><circle cx="38" cy="40" r="5" fill="#0f766e"/><text x="72" y="62" text-anchor="middle" class="cell">RTL</text></g><g><rect x="142" y="20" width="108" height="62" rx="12" fill="#2563eb" opacity=".13"/><rect x="142" y="20" width="108" height="62" rx="12" fill="none" stroke="#2563eb" opacity=".55"/><circle cx="162" cy="40" r="5" fill="#2563eb"/><text x="196" y="62" text-anchor="middle" class="cell">PLL</text></g><g><rect x="266" y="20" width="108" height="62" rx="12" fill="#7c3aed" opacity=".13"/><rect x="266" y="20" width="108" height="62" rx="12" fill="none" stroke="#7c3aed" opacity=".55"/><circle cx="286" cy="40" r="5" fill="#7c3aed"/><text x="320" y="62" text-anchor="middle" class="cell">Analog</text></g><g><rect x="390" y="20" width="108" height="62" rx="12" fill="#d97706" opacity=".13"/><rect x="390" y="20" width="108" height="62" rx="12" fill="none" stroke="#d97706" opacity=".55"/><circle cx="410" cy="40" r="5" fill="#d97706"/><text x="444" y="62" text-anchor="middle" class="cell">Layout</text></g><g><rect x="18" y="102" width="108" height="62" rx="12" fill="#0f766e" opacity=".13"/><rect x="18" y="102" width="108" height="62" rx="12" fill="none" stroke="#0f766e" opacity=".55"/><circle cx="38" cy="122" r="5" fill="#0f766e"/><text x="72" y="144" text-anchor="middle" class="cell">Virtuoso</text></g><g><rect x="142" y="102" width="108" height="62" rx="12" fill="#2563eb" opacity=".13"/><rect x="142" y="102" width="108" height="62" rx="12" fill="none" stroke="#2563eb" opacity=".55"/><circle cx="162" cy="122" r="5" fill="#2563eb"/><text x="196" y="144" text-anchor="middle" class="cell">RF</text></g><g><rect x="266" y="102" width="108" height="62" rx="12" fill="#7c3aed" opacity=".13"/><rect x="266" y="102" width="108" height="62" rx="12" fill="none" stroke="#7c3aed" opacity=".55"/><circle cx="286" cy="122" r="5" fill="#7c3aed"/><text x="320" y="144" text-anchor="middle" class="cell">Verify</text></g><g><rect x="390" y="102" width="108" height="62" rx="12" fill="#d97706" opacity=".13"/><rect x="390" y="102" width="108" height="62" rx="12" fill="none" stroke="#d97706" opacity=".55"/><circle cx="410" cy="122" r="5" fill="#d97706"/><text x="444" y="144" text-anchor="middle" class="cell">Papers</text></g><g><rect x="18" y="184" width="108" height="62" rx="12" fill="#0f766e" opacity=".13"/><rect x="18" y="184" width="108" height="62" rx="12" fill="none" stroke="#0f766e" opacity=".55"/><circle cx="38" cy="204" r="5" fill="#0f766e"/><text x="72" y="226" text-anchor="middle" class="cell">FoM</text></g><g><rect x="142" y="184" width="108" height="62" rx="12" fill="#2563eb" opacity=".13"/><rect x="142" y="184" width="108" height="62" rx="12" fill="none" stroke="#2563eb" opacity=".55"/><circle cx="162" cy="204" r="5" fill="#2563eb"/><text x="196" y="226" text-anchor="middle" class="cell">Spur</text></g><g><rect x="266" y="184" width="108" height="62" rx="12" fill="#7c3aed" opacity=".13"/><rect x="266" y="184" width="108" height="62" rx="12" fill="none" stroke="#7c3aed" opacity=".55"/><circle cx="286" cy="204" r="5" fill="#7c3aed"/><text x="320" y="226" text-anchor="middle" class="cell">Jitter</text></g><g><rect x="390" y="184" width="108" height="62" rx="12" fill="#d97706" opacity=".13"/><rect x="390" y="184" width="108" height="62" rx="12" fill="none" stroke="#d97706" opacity=".55"/><circle cx="410" cy="204" r="5" fill="#d97706"/><text x="444" y="226" text-anchor="middle" class="cell">CI</text></g></svg><p>Agent skills for chip design. Evidence-first playbooks for Claude Code / Codex, with deterministic PLL/analog checkers over CLI + MCP.</p><div class="spec">11 skills · phase-noise→jitter · spur mask · FoM · claim verification · 22 offline tests</div><div class="links"><a href="https://github.com/ai4icer/ic-design-agent-skills">IC design skills →</a><a href="https://github.com/ai4icer/analog-agent-skills">Analog checkers</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/ic-design-agent-skills&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/ic-design-agent-skills&amp;type=Date" alt="Star history of ic-design-agent-skills" onerror="this.closest('.starhist').style.display='none'"></a></div></article></div>
+</section>
 
-<article class="card"><span class="tag">BEHAVIORAL MODELS</span>
-<h3>🔬 ADPLL Lab</h3><p><em>Fractional-N ADPLL, modeled openly.</em> Pure-Python models with TDC/DCO non-idealities and Monte Carlo, plus SystemVerilog / Verilog-AMS equivalents.</p>
-<div class="spec mono">208 fs default operating point — model, not silicon · DOI 10.5281/zenodo.25221871</div>
-<div class="links"><a href="https://github.com/ai4icer/adpll-modeling">Repository →</a><a href="https://doi.org/10.5281/zenodo.25221871">DOI</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/adpll-modeling&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/adpll-modeling&amp;type=Date" alt="Star history chart for adpll-modeling" onerror="this.closest('.starhist').style.display='none'"></a></div></article>
+<section id="research">
+<h2>Research directions</h2><p class="sub">Three threads that reinforce each other: circuit problems, agent methods, evidence discipline.</p>
+<div class="grid3"><article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4"/><circle cx="12" cy="12" r="2.4"/></svg></div><h3>Phase-locked loops</h3><p>Charge-pump, all-digital, sub-sampling, and injection-locked architectures; jitter, spurs, and FoM always with stated integration bands.</p></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V3.5M14 7V3.5M10 20.5V17M14 20.5V17M7 10H3.5M7 14H3.5M20.5 10H17M20.5 14H17"/></svg></div><h3>Analog / RF × AI agents</h3><p>Sizing, layout signoff, and Virtuoso workflows — plus deterministic checkers that keep design agents honest.</p></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12.5l5 5L20 6.5"/><path d="M4 19.5h16" opacity=".45"/></svg></div><h3>Evidence-first engineering</h3><p>Silicon, simulation, and estimates never share a column; missing data stays NR, never zero-filled.</p></article></div>
+</section>
 
-<article class="card"><span class="tag">AGENT SKILLS · CHECKERS</span>
-<h3>🧰 IC Skill Shelf</h3><p><em>Agent skills for chip design.</em> Evidence-first playbooks for Claude Code / Codex, with deterministic PLL/analog checkers as CLI + MCP.</p>
-<div class="spec mono">11 skills · phase-noise→jitter · spur mask · FoM · claim verification · 22 offline tests</div>
-<div class="links"><a href="https://github.com/ai4icer/ic-design-agent-skills">IC skills →</a><a href="https://github.com/ai4icer/analog-agent-skills">Analog checkers</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/ic-design-agent-skills&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/ic-design-agent-skills&amp;type=Date" alt="Star history chart for ic-design-agent-skills" onerror="this.closest('.starhist').style.display='none'"></a></div></article>
+<section id="projects">
+<h2>Recommended projects</h2><p class="sub">Ranked by stars, ties broken by most recent update. Start from your need: benchmark a PLL, model a loop, or give an agent ground truth.</p>
+<div class="rec"><article class="repo"><span class="rank mono">#1</span><h3><a href="https://github.com/ai4icer/ic-design-agent-skills">ic-design-agent-skills</a></h3><p>11 agent skills for IC design: RTL/verification, analog/RF, layout signoff, Virtuoso, papers.</p>
+<div class="chips"><span class="chip mono">★ 6</span><span class="chip">Updated 2026-12-28</span><span class="chip">Python</span><span class="chip">11 skills</span><a class="chip" href="https://star-history.com/#ai4icer/ic-design-agent-skills&amp;Date">★ history</a></div></article>
+<article class="repo"><span class="rank mono">#2</span><h3><a href="https://github.com/ai4icer/adpll-modeling">adpll-modeling</a></h3><p>Pure-Python fractional-N ADPLL behavioral models with non-idealities and Monte Carlo.</p>
+<div class="chips"><span class="chip mono">★ 6</span><span class="chip">Updated 2026-12-28</span><span class="chip">Python</span><span class="chip">208 fs model</span><a class="chip" href="https://star-history.com/#ai4icer/adpll-modeling&amp;Date">★ history</a></div></article>
+<article class="repo"><span class="rank mono">#3</span><h3><a href="https://github.com/ai4icer/arxiv-paper-digest">arxiv-paper-digest</a></h3><p>Turns the daily arXiv firehose into a ranked reading list.</p>
+<div class="chips"><span class="chip mono">★ 1</span><span class="chip">Updated 2026-12-28</span><span class="chip">Python</span><span class="chip">Pure Python</span><a class="chip" href="https://star-history.com/#ai4icer/arxiv-paper-digest&amp;Date">★ history</a></div></article>
+<article class="repo"><span class="rank mono">#4</span><h3><a href="https://github.com/ai4icer/phase-locked-loop-survey">phase-locked-loop-survey</a></h3><p>The living dataset behind PLL Atlas: verified rows, recomputed FoM, review paper.</p>
+<div class="chips"><span class="chip mono">★ 1</span><span class="chip">Updated 2026-12-28</span><span class="chip">Python</span><span class="chip">1,295 designs</span><a class="chip" href="https://star-history.com/#ai4icer/phase-locked-loop-survey&amp;Date">★ history</a></div></article>
+<article class="repo"><span class="rank mono">#5</span><h3><a href="https://github.com/ai4icer/analog-agent-skills">analog-agent-skills</a></h3><p>Deterministic PLL/analog checkers for agents and CI — CLI + MCP.</p>
+<div class="chips"><span class="chip mono">★ 1</span><span class="chip">Updated 2026-12-28</span><span class="chip">Python</span><span class="chip">22 tests</span><a class="chip" href="https://star-history.com/#ai4icer/analog-agent-skills&amp;Date">★ history</a></div></article>
+<article class="repo"><span class="rank mono">#6</span><h3><a href="https://github.com/ai4icer/deepseek-search-skill">deepseek-search-skill</a></h3><p>Zero-dependency search client and agent skill: spend gate, no prompt leakage.</p>
+<div class="chips"><span class="chip mono">★ 0</span><span class="chip">Updated 2026-12-28</span><span class="chip">Python</span><span class="chip">Single file</span><a class="chip" href="https://star-history.com/#ai4icer/deepseek-search-skill&amp;Date">★ history</a></div></article>
+<article class="repo"><span class="rank mono">#7</span><h3><a href="https://ai4icer.github.io/blog/">blog</a></h3><p>Notes on PLL/ADPLL, analog design, and AI tooling.</p>
+<div class="chips"><span class="chip mono">★ 0</span><span class="chip">Updated 2026-12-26</span><span class="chip">HTML</span><span class="chip">Blog</span></div></article></div>
+</section>
+
+<section id="writing" class="writing">
+<h2>Writing</h2><p class="sub">Long-form work lives here: the review paper for the panorama, the blog for the process.</p>
+<div class="grid2">
+<div><div class="cover paper"><div class="big">PLL Survey Review</div><p>Paper · 11 pages</p></div><p style="margin:16px 0 0">1,205 silicon PLL designs (2003–2026): FoM frontier, architecture families, and a reporting-practice audit.</p><div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/paper/pll-survey.pdf">Read the PDF →</a></div></div>
+<div><div class="cover blog"><div class="big">IC & AI Notes</div><p>Notes · Ongoing</p></div><p style="margin:16px 0 0">Working notes on PLL/ADPLL design, analog circuits, and AI-agent engineering.</p><div class="links"><a href="https://ai4icer.github.io/blog/">Read the blog →</a></div></div>
 </div>
 </section>
 
-<section>
-<h2>Research directions</h2>
-<div class="grid">
-<article class="card"><h3>Phase-locked loops</h3><p>CPPLL, ADPLL, sub-sampling and injection-locked architectures; jitter, spurs, and FoM with stated integration bands.</p></article>
-<article class="card"><h3>Analog / RF × AI agents</h3><p>Sizing, layout signoff, Virtuoso workflows, and deterministic checkers that keep design agents honest.</p></article>
-<article class="card"><h3>Evidence-first engineering</h3><p>Silicon vs. simulation vs. estimate never mixed; missing data stays NR, never zero-filled.</p></article>
-</div>
-</section>
-
-<section>
-<h2>Pinned projects</h2>
-<p class="sub">Ranked by stars, then most recently updated. Start where you are: benchmark a PLL, model a loop, or give your agent ground truth.</p>
-<div class="list">
-<div class="row"><div><a href="https://github.com/ai4icer/ic-design-agent-skills"><strong>ic-design-agent-skills</strong></a> · <a href="https://star-history.com/#ai4icer/ic-design-agent-skills&amp;Date">★ history</a><p>RTL/verification, analog/RF, layout signoff, Virtuoso, paper research playbooks. · 11 skills</p></div><span class="mono">★ 6 · updated 2026-12-28</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/adpll-modeling"><strong>adpll-modeling</strong></a> · <a href="https://star-history.com/#ai4icer/adpll-modeling&amp;Date">★ history</a><p>Open fractional-N ADPLL behavioral models in pure Python. · 208 fs model</p></div><span class="mono">★ 6 · updated 2026-12-27</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/phase-locked-loop-survey"><strong>phase-locked-loop-survey</strong></a> · <a href="https://star-history.com/#ai4icer/phase-locked-loop-survey&amp;Date">★ history</a><p>Living survey dataset behind PLL Atlas — verified rows, recomputed FoM, review paper. · 1,295 designs</p></div><span class="mono">★ 1 · updated 2026-12-28</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/arxiv-paper-digest"><strong>arxiv-paper-digest</strong></a> · <a href="https://star-history.com/#ai4icer/arxiv-paper-digest&amp;Date">★ history</a><p>Turns the daily arXiv firehose into a ranked reading list. · pure Python</p></div><span class="mono">★ 1 · updated 2026-12-27</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/analog-agent-skills"><strong>analog-agent-skills</strong></a> · <a href="https://star-history.com/#ai4icer/analog-agent-skills&amp;Date">★ history</a><p>Deterministic PLL/analog checkers for agents and CI — CLI + MCP. · 22 tests</p></div><span class="mono">★ 1 · updated 2026-12-25</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/deepseek-search-skill"><strong>deepseek-search-skill</strong></a> · <a href="https://star-history.com/#ai4icer/deepseek-search-skill&amp;Date">★ history</a><p>Zero-dependency search client + agent skill — spend gate, no prompt leakage. · 1 file</p></div><span class="mono">★ 0 · updated 2026-12-28</span></div>
-<div class="row"><div><a href="https://ai4icer.github.io/blog/"><strong>blog — IC &amp; AI notes</strong></a><p>PLL/ADPLL, analog design, and AI tooling notes.</p></div><span class="mono">★ 0 · updated 2026-12-26</span></div>
-</div>
-</section>
-
-<section>
-<h2>Writing</h2>
-<div class="grid">
-<article class="card"><span class="tag">PAPER</span><h3>PLL survey review</h3><p>11-page IEEE-style review of 1,205 silicon PLL designs (2003–2026): FoM frontier, architecture families, reporting audit.</p>
-<div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/paper/pll-survey.pdf">Read the PDF →</a></div></article>
-<article class="card"><span class="tag">NOTES</span><h3>IC &amp; AI notes</h3><p>Working notes on PLL/ADPLL design, analog circuits, and building with AI agents.</p>
-<div class="links"><a href="https://ai4icer.github.io/blog/">Read the blog →</a></div></article>
-</div>
-</section>
-
-<section>
-<h2>Principles</h2>
-<div class="principles">
-<div><strong>Numbers carry their conditions.</strong><p>Integration band, reference tier, and exclusions stated next to every jitter/FoM figure.</p></div>
-<div><strong>NR is not zero.</strong><p>Unreported stays unreported; nothing is imputed to make a plot prettier.</p></div>
-<div><strong>Checks before claims.</strong><p>A legal netlist, a clean DRC, or exit code 0 never counts as meeting spec.</p></div>
-</div>
+<section id="principles">
+<h2>Principles</h2><p class="sub">Three rules behind every number on this site.</p>
+<div class="principles"><div class="principle"><div class="no">01</div><h3>Numbers carry conditions</h3><p>Integration band, reference tier, and exclusions sit next to every jitter / FoM figure.</p></div><div class="principle"><div class="no">02</div><h3>NR is not zero</h3><p>Unreported stays unreported; nothing is imputed to make a plot prettier.</p></div><div class="principle"><div class="no">03</div><h3>Checks before claims</h3><p>A legal netlist, clean DRC, or exit code 0 never counts as meeting spec.</p></div></div>
 </section>
 
 <footer>
-<p><strong>ai4ic</strong> · <a href="https://github.com/ai4icer">github.com/ai4icer</a> · PLL Atlas updated weekly</p>
-<p>Star history charts are loaded from star-history.com. Language is auto-detected by IP region on first visit; your manual choice is remembered.</p>
-<p>Data CC-BY 4.0 (ETH-EECIS subset MIT, Davami &amp; Jang) · Code MIT</p>
+<p><strong>ai4ic</strong> · <a href="https://github.com/ai4icer">github.com/ai4icer</a> · PLL Atlas updated weekly</p><p>Star-history charts by star-history.com; in-card charts are schematics. Language is auto-detected by IP region on first visit; your manual choice is remembered.</p><p>Data CC-BY 4.0 (ETH-EECIS subset MIT, Davami &amp; Jang) · Code MIT</p>
 </footer>
 </div>
 </body>
