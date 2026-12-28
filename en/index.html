@@ -45,6 +45,7 @@ section{padding:26px 0}h2{font-size:26px;margin:0 0 6px}.sub{color:var(--muted);
 footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 44px;color:var(--muted);font-size:14px}
 .loop{margin:18px 0 0;max-width:760px;width:100%;height:auto;color:var(--accent)}
 @media(max-width:560px){header{padding-top:40px}.row{flex-direction:column;gap:4px}}
+.starhist{aspect-ratio:2/1;background:var(--chip);border-radius:10px;overflow:hidden;margin-top:14px}.starhist img{width:100%;height:100%;object-fit:contain;display:block}
 </style>
 </head>
 <body>
@@ -85,17 +86,17 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 44px;colo
 <article class="card"><span class="tag">DATASET · LIVE EXPLORER</span>
 <h3>🗺️ PLL Atlas</h3><p><em>Every silicon PLL, on one map.</em> Interactive power–jitter scatter with FoM diagonals, architecture families, spur analysis, and a compare-your-design percentile tool.</p>
 <div class="spec mono">1,205 PLLs + 90 VCOs · 2003–2026 · 13 IEEE venues · uniformly recomputed FoM · updated weekly</div>
-<div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/">Live explorer →</a><a href="https://github.com/ai4icer/phase-locked-loop-survey">Dataset &amp; code</a><a href="https://ai4icer.github.io/phase-locked-loop-survey/survey.html">Survey figures</a></div></article>
+<div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/">Live explorer →</a><a href="https://github.com/ai4icer/phase-locked-loop-survey">Dataset &amp; code</a><a href="https://ai4icer.github.io/phase-locked-loop-survey/survey.html">Survey figures</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/phase-locked-loop-survey&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/phase-locked-loop-survey&amp;type=Date" alt="Star history chart for phase-locked-loop-survey" onerror="this.closest('.starhist').style.display='none'"></a></div></article>
 
 <article class="card"><span class="tag">BEHAVIORAL MODELS</span>
 <h3>🔬 ADPLL Lab</h3><p><em>Fractional-N ADPLL, modeled openly.</em> Pure-Python models with TDC/DCO non-idealities and Monte Carlo, plus SystemVerilog / Verilog-AMS equivalents.</p>
 <div class="spec mono">208 fs default operating point — model, not silicon · DOI 10.5281/zenodo.25221871</div>
-<div class="links"><a href="https://github.com/ai4icer/adpll-modeling">Repository →</a><a href="https://doi.org/10.5281/zenodo.25221871">DOI</a></div></article>
+<div class="links"><a href="https://github.com/ai4icer/adpll-modeling">Repository →</a><a href="https://doi.org/10.5281/zenodo.25221871">DOI</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/adpll-modeling&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/adpll-modeling&amp;type=Date" alt="Star history chart for adpll-modeling" onerror="this.closest('.starhist').style.display='none'"></a></div></article>
 
 <article class="card"><span class="tag">AGENT SKILLS · CHECKERS</span>
 <h3>🧰 IC Skill Shelf</h3><p><em>Agent skills for chip design.</em> Evidence-first playbooks for Claude Code / Codex, with deterministic PLL/analog checkers as CLI + MCP.</p>
 <div class="spec mono">11 skills · phase-noise→jitter · spur mask · FoM · claim verification · 22 offline tests</div>
-<div class="links"><a href="https://github.com/ai4icer/ic-design-agent-skills">IC skills →</a><a href="https://github.com/ai4icer/analog-agent-skills">Analog checkers</a></div></article>
+<div class="links"><a href="https://github.com/ai4icer/ic-design-agent-skills">IC skills →</a><a href="https://github.com/ai4icer/analog-agent-skills">Analog checkers</a></div><div class="starhist"><a href="https://star-history.com/#ai4icer/ic-design-agent-skills&amp;Date"><img loading="lazy" src="https://api.star-history.com/svg?repos=ai4icer/ic-design-agent-skills&amp;type=Date" alt="Star history chart for ic-design-agent-skills" onerror="this.closest('.starhist').style.display='none'"></a></div></article>
 </div>
 </section>
 
@@ -115,9 +116,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 44px;colo
 <div class="row"><div><a href="https://github.com/ai4icer/phase-locked-loop-survey"><strong>phase-locked-loop-survey</strong></a><p>Living survey dataset behind PLL Atlas — verified rows, recomputed FoM, comparison plots, review paper.</p></div><span class="mono">1,295 designs</span></div>
 <div class="row"><div><a href="https://github.com/ai4icer/adpll-modeling"><strong>adpll-modeling</strong></a><p>Open fractional-N ADPLL behavioral models in pure Python.</p></div><span class="mono">208 fs model</span></div>
 <div class="row"><div><a href="https://github.com/ai4icer/ic-design-agent-skills"><strong>ic-design-agent-skills</strong></a><p>RTL/verification, analog/RF, layout signoff, Virtuoso, paper research playbooks.</p></div><span class="mono">11 skills</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/analog-agent-skills"><strong>analog-agent-skills</strong></a><p>Deterministic PLL/analog checkers for agents and CI — CLI + MCP.</p></div><span class="mono">22 tests</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/arxiv-paper-digest"><strong>arxiv-paper-digest</strong></a><p>Turns the daily arXiv firehose into a ranked reading list.</p></div><span class="mono">pure Python</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/deepseek-search-skill"><strong>deepseek-search-skill</strong></a><p>Zero-dependency search client + agent skill — spend gate, no prompt leakage.</p></div><span class="mono">1 file</span></div>
+<div class="row"><div><a href="https://github.com/ai4icer/analog-agent-skills"><strong>analog-agent-skills</strong></a> · <a href="https://star-history.com/#ai4icer/analog-agent-skills&amp;Date">★ history</a><p>Deterministic PLL/analog checkers for agents and CI — CLI + MCP.</p></div><span class="mono">22 tests</span></div>
+<div class="row"><div><a href="https://github.com/ai4icer/arxiv-paper-digest"><strong>arxiv-paper-digest</strong></a> · <a href="https://star-history.com/#ai4icer/arxiv-paper-digest&amp;Date">★ history</a><p>Turns the daily arXiv firehose into a ranked reading list.</p></div><span class="mono">pure Python</span></div>
+<div class="row"><div><a href="https://github.com/ai4icer/deepseek-search-skill"><strong>deepseek-search-skill</strong></a> · <a href="https://star-history.com/#ai4icer/deepseek-search-skill&amp;Date">★ history</a><p>Zero-dependency search client + agent skill — spend gate, no prompt leakage.</p></div><span class="mono">1 file</span></div>
 <div class="row"><div><a href="https://ai4icer.github.io/blog/"><strong>blog — IC &amp; AI notes</strong></a><p>PLL/ADPLL, analog design, and AI tooling notes.</p></div><span class="mono">read →</span></div>
 </div>
 </section>
@@ -143,7 +144,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 44px;colo
 
 <footer>
 <p><strong>ai4ic</strong> · <a href="https://github.com/ai4icer">github.com/ai4icer</a> · PLL Atlas updated weekly</p>
-<p>Language is auto-detected by IP region on first visit; your manual choice is remembered.</p>
+<p>Star history charts are loaded from star-history.com. Language is auto-detected by IP region on first visit; your manual choice is remembered.</p>
 <p>Data CC-BY 4.0 (ETH-EECIS subset MIT, Davami &amp; Jang) · Code MIT</p>
 </footer>
 </div>
