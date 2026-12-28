@@ -1,8 +1,13 @@
 # ai4icer.github.io — portal
 
-Single-file portal homepage for ai4ic's open IC-design work: PLL Atlas,
+Bilingual (zh/en) portal homepage for ai4ic's open IC-design work: PLL Atlas,
 ADPLL Lab, IC Skill Shelf, all open projects, writing, and principles.
-No build step, no external CDN/fonts/analytics — `index.html` is the site.
+No build step, no external CDN/fonts/analytics. Three entries:
+`index.html` (language router: IP region via ipapi.co country lookup,
+fallback `navigator.language`, manual choice in localStorage),
+`zh/index.html` (static Chinese, SEO-indexable), `en/index.html`
+(static English); hreflang zh-CN/en/x-default + canonical on all three,
+plus `sitemap.xml` and `robots.txt`.
 
 Live: https://ai4icer.github.io/
 
@@ -13,7 +18,7 @@ Numbers on the page and their sources:
 - **PLL/VCO counts (1,205 + 90 = 1,295)** — from
   `ai4icer/phase-locked-loop-survey` dataset; they change with the weekly
   enrichment. When the survey counts change, update every occurrence in
-  `index.html` (meta description, KPI strip, PLL Atlas card, project list,
+  `index.html`, `zh/index.html`, and `en/index.html` (meta description, KPI strip, PLL Atlas card, project list,
   Writing card) in the same commit series, and keep them identical to the
   survey repo README, PLL Atlas, and the GitHub repo description.
 - **208 fs** — ADPLL Lab default operating point, always labelled

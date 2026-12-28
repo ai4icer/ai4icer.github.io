@@ -3,138 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ai4ic — IC design × AI agents</title>
-<meta name="description" content="Open infrastructure for phase-locked loops, analog design, and evidence-first AI agents. PLL Atlas: 1,205 silicon PLLs + 90 VCOs, updated weekly.">
-<style>
-:root{--bg:#fafbf9;--surface:#fff;--ink:#0f172a;--muted:#52606f;--line:#dbe2ea;--accent:#0f766e;--accent-ink:#fff;--chip:#eef6f5}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--surface:#151b24;--ink:#e6edf3;--muted:#9aa7b4;--line:#26303d;--accent:#2dd4bf;--accent-ink:#06231f;--chip:#12302c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-header{padding:64px 0 8px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
-h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:10px 0}
-.lede{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:760px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
-.btn{display:inline-block;padding:11px 20px;border:1px solid var(--accent);border-radius:8px;font-weight:600}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:34px 0}
-.kpi{background:var(--surface);padding:18px}.kpi b{display:block;font-size:clamp(21px,2.6vw,28px);white-space:nowrap}.kpi span{color:var(--muted);font-size:13px}
-section{padding:26px 0}h2{font-size:26px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin:0 0 6px;font-size:20px}.card p{color:var(--muted);margin:8px 0}
-.tag{display:inline-block;background:var(--chip);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:10px}
-.spec{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px}
-.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-weight:600}
-.list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
-.row{display:flex;justify-content:space-between;gap:18px;padding:16px 20px;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}.row p{margin:2px 0;color:var(--muted);font-size:14px}.row .mono{white-space:nowrap;color:var(--muted)}
-.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.principles div{border-left:3px solid var(--accent);padding:4px 0 4px 16px}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 44px;color:var(--muted);font-size:14px}
-.loop{margin:18px 0 0;max-width:760px;width:100%;height:auto;color:var(--accent)}
-@media(max-width:560px){header{padding-top:40px}.row{flex-direction:column;gap:4px}}
-</style>
+<title>ai4ic — 锁相环 PLL 与模拟电路 × AI 智能体 | IC design × AI agents</title>
+<meta name="description" content="面向锁相环（PLL）、模拟集成电路与 AI 智能体的开源基础设施：PLL Atlas 1,205 颗硅基锁相环 + 90 个 VCO，每周更新。Open infrastructure for phase-locked loops, analog design, and evidence-first AI agents.">
+<meta name="keywords" content="PLL,锁相环,ADPLL,模拟电路,集成电路设计,AI智能体,开源,phase-locked loop,analog IC design,AI agents,open source">
+<link rel="canonical" href="https://ai4icer.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://ai4icer.github.io/zh/">
+<link rel="alternate" hreflang="en" href="https://ai4icer.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://ai4icer.github.io/">
+<meta property="og:title" content="ai4ic — 锁相环 PLL × AI 智能体 | IC design × AI agents">
+<meta property="og:description" content="PLL Atlas: 1,205 silicon PLLs + 90 VCOs, ADPLL models, agent skills for analog IC design. 锁相环数据库与芯片设计智能体技能。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai4icer.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ai4ic — IC design × AI agents","url":"https://ai4icer.github.io/","inLanguage":["en","zh-CN"],"author":{"@type":"Person","name":"ai4ic","url":"https://github.com/ai4icer"}}</script>
+<style>body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#fafbf9;color:#0f172a}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}}
+main{max-width:680px;margin:12vh auto;padding:0 20px}h1{font-size:34px;line-height:1.15}
+a{color:#0f766e}@media(prefers-color-scheme:dark){a{color:#2dd4bf}}
+.btn{display:inline-block;padding:11px 22px;border:1px solid currentColor;border-radius:8px;margin:8px 10px 8px 0;font-weight:600;text-decoration:none}
+p{color:#52606f}@media(prefers-color-scheme:dark){p{color:#9aa7b4}}</style>
+<script>
+(function(){
+  function go(lang){ location.replace(lang === 'zh' ? 'zh/' : 'en/'); }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch(e) {}
+  if (saved === 'zh' || saved === 'en') { go(saved); return; }
+  function byLanguage(){
+    var l = (navigator.language || '').toLowerCase();
+    go(l.indexOf('zh') === 0 ? 'zh' : 'en');
+  }
+  var done = false;
+  var timer = setTimeout(function(){ if(!done){ done = true; byLanguage(); } }, 1800);
+  fetch('https://ipapi.co/country/', {cache:'no-store'})
+    .then(function(r){ return r.text(); })
+    .then(function(cc){
+      if (done) return; done = true; clearTimeout(timer);
+      cc = (cc || '').trim().toUpperCase();
+      go(['CN','TW','HK','MO','SG'].indexOf(cc) >= 0 ? 'zh' : 'en');
+    })
+    .catch(function(){ if(!done){ done = true; clearTimeout(timer); byLanguage(); } });
+})();
+</script>
 </head>
 <body>
-<div class="wrap">
-<header>
-<div class="eyebrow">ai4ic · Open IC infrastructure</div>
-<h1>IC design × AI agents</h1>
-<p class="lede"><strong>Open infrastructure for phase-locked loops, analog design, and evidence-first AI agents.</strong> Public datasets, behavioral models, and agent skills for integrated-circuit design — every number traceable, every claim checked against its source.</p>
-<svg class="loop" viewBox="0 0 760 92" role="img" aria-label="Phase-locked loop block diagram">
-<g fill="none" stroke="currentColor" stroke-width="1.6">
-<rect x="8" y="28" width="86" height="36" rx="6"/><rect x="150" y="28" width="86" height="36" rx="6"/>
-<rect x="292" y="28" width="110" height="36" rx="6"/><rect x="458" y="28" width="86" height="36" rx="6"/>
-<rect x="600" y="28" width="86" height="36" rx="6"/>
-<path d="M94 46h56M236 46h56M402 46h56M544 46h56M686 46h52M738 46v34H643v-16"/>
-</g>
-<g fill="currentColor" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle">
-<text x="51" y="51">REF</text><text x="193" y="51">PFD+CP</text><text x="347" y="51">LOOP FILTER</text>
-<text x="501" y="51">VCO/DCO</text><text x="643" y="51">÷N</text><text x="724" y="38">OUT</text>
-</g></svg>
-<div class="cta">
-<a class="btn primary" href="https://ai4icer.github.io/phase-locked-loop-survey/">Explore PLL Atlas</a>
-<a class="btn" href="https://github.com/ai4icer">GitHub projects</a>
-<a class="btn" href="https://ai4icer.github.io/blog/">IC &amp; AI notes</a>
-</div>
-<div class="kpis">
-<div class="kpi"><b class="mono">1,295</b><span>published designs mapped</span></div>
-<div class="kpi"><b class="mono">1,205 + 90</b><span>silicon PLLs + VCOs</span></div>
-<div class="kpi"><b class="mono">11</b><span>agent skills for IC design</span></div>
-<div class="kpi"><b class="mono">208 fs</b><span>ADPLL model point (not silicon)</span></div>
-<div class="kpi"><b class="mono">weekly</b><span>PLL Atlas data updates</span></div>
-</div>
-</header>
-
-<section>
-<h2>Flagship projects</h2>
-<p class="sub">Concrete artifacts first — data, models, and checkers you can run today.</p>
-<div class="grid">
-<article class="card"><span class="tag">DATASET · LIVE EXPLORER</span>
-<h3>🗺️ PLL Atlas</h3><p><em>Every silicon PLL, on one map.</em> Interactive power–jitter scatter with FoM diagonals, architecture families, spur analysis, and a compare-your-design percentile tool.</p>
-<div class="spec mono">1,205 PLLs + 90 VCOs · 2003–2026 · 13 IEEE venues · uniformly recomputed FoM · updated weekly</div>
-<div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/">Live explorer →</a><a href="https://github.com/ai4icer/phase-locked-loop-survey">Dataset &amp; code</a><a href="https://ai4icer.github.io/phase-locked-loop-survey/survey.html">Survey figures</a></div></article>
-
-<article class="card"><span class="tag">BEHAVIORAL MODELS</span>
-<h3>🔬 ADPLL Lab</h3><p><em>Fractional-N ADPLL, modeled openly.</em> Pure-Python models with TDC/DCO non-idealities and Monte Carlo, plus SystemVerilog / Verilog-AMS equivalents.</p>
-<div class="spec mono">208 fs default operating point — model, not silicon · DOI 10.5281/zenodo.25221871</div>
-<div class="links"><a href="https://github.com/ai4icer/adpll-modeling">Repository →</a><a href="https://doi.org/10.5281/zenodo.25221871">DOI</a></div></article>
-
-<article class="card"><span class="tag">AGENT SKILLS · CHECKERS</span>
-<h3>🧰 IC Skill Shelf</h3><p><em>Agent skills for chip design.</em> Evidence-first playbooks for Claude Code / Codex, with deterministic PLL/analog checkers as CLI + MCP.</p>
-<div class="spec mono">11 skills · phase-noise→jitter · spur mask · FoM · claim verification · 22 offline tests</div>
-<div class="links"><a href="https://github.com/ai4icer/ic-design-agent-skills">IC skills →</a><a href="https://github.com/ai4icer/analog-agent-skills">Analog checkers</a></div></article>
-</div>
-</section>
-
-<section>
-<h2>Research directions</h2>
-<div class="grid">
-<article class="card"><h3>Phase-locked loops</h3><p>CPPLL, ADPLL, sub-sampling and injection-locked architectures; jitter, spurs, and FoM with stated integration bands.</p></article>
-<article class="card"><h3>Analog / RF × AI agents</h3><p>Sizing, layout signoff, Virtuoso workflows, and deterministic checkers that keep design agents honest.</p></article>
-<article class="card"><h3>Evidence-first engineering</h3><p>Silicon vs. simulation vs. estimate never mixed; missing data stays NR, never zero-filled.</p></article>
-</div>
-</section>
-
-<section>
-<h2>All open projects</h2>
-<p class="sub">Start where you are: benchmark a PLL, model a loop, or give your agent ground truth.</p>
-<div class="list">
-<div class="row"><div><a href="https://github.com/ai4icer/phase-locked-loop-survey"><strong>phase-locked-loop-survey</strong></a><p>Living survey dataset behind PLL Atlas — verified rows, recomputed FoM, comparison plots, review paper.</p></div><span class="mono">1,295 designs</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/adpll-modeling"><strong>adpll-modeling</strong></a><p>Open fractional-N ADPLL behavioral models in pure Python.</p></div><span class="mono">208 fs model</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/ic-design-agent-skills"><strong>ic-design-agent-skills</strong></a><p>RTL/verification, analog/RF, layout signoff, Virtuoso, paper research playbooks.</p></div><span class="mono">11 skills</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/analog-agent-skills"><strong>analog-agent-skills</strong></a><p>Deterministic PLL/analog checkers for agents and CI — CLI + MCP.</p></div><span class="mono">22 tests</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/arxiv-paper-digest"><strong>arxiv-paper-digest</strong></a><p>Turns the daily arXiv firehose into a ranked reading list.</p></div><span class="mono">pure Python</span></div>
-<div class="row"><div><a href="https://github.com/ai4icer/deepseek-search-skill"><strong>deepseek-search-skill</strong></a><p>Zero-dependency search client + agent skill — spend gate, no prompt leakage.</p></div><span class="mono">1 file</span></div>
-<div class="row"><div><a href="https://ai4icer.github.io/blog/"><strong>blog — IC &amp; AI notes</strong></a><p>PLL/ADPLL, analog design, and AI tooling notes.</p></div><span class="mono">read →</span></div>
-</div>
-</section>
-
-<section>
-<h2>Writing</h2>
-<div class="grid">
-<article class="card"><span class="tag">PAPER</span><h3>PLL survey review</h3><p>11-page IEEE-style review of 1,205 silicon PLL designs (2003–2026): FoM frontier, architecture families, reporting audit.</p>
-<div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/paper/pll-survey.pdf">Read the PDF →</a></div></article>
-<article class="card"><span class="tag">NOTES</span><h3>IC &amp; AI notes</h3><p>Working notes on PLL/ADPLL design, analog circuits, and building with AI agents.</p>
-<div class="links"><a href="https://ai4icer.github.io/blog/">Read the blog →</a></div></article>
-</div>
-</section>
-
-<section>
-<h2>Principles</h2>
-<div class="principles">
-<div><strong>Numbers carry their conditions.</strong><p>Integration band, reference tier, and exclusions stated next to every jitter/FoM figure.</p></div>
-<div><strong>NR is not zero.</strong><p>Unreported stays unreported; nothing is imputed to make a plot prettier.</p></div>
-<div><strong>Checks before claims.</strong><p>A legal netlist, a clean DRC, or exit code 0 never counts as meeting spec.</p></div>
-</div>
-</section>
-
-<footer>
-<p><strong>ai4ic</strong> · <a href="https://github.com/ai4icer">github.com/ai4icer</a> · PLL Atlas updated weekly</p>
-<p>Data CC-BY 4.0 (ETH-EECIS subset MIT, Davami &amp; Jang) · Code MIT</p>
-</footer>
-</div>
+<main>
+<h1>ai4ic — 集成电路设计 × AI 智能体<br>IC design × AI agents</h1>
+<p>面向锁相环（PLL）、模拟电路设计与证据优先 AI 智能体的开源基础设施：PLL Atlas 收录 1,205 颗硅基锁相环 + 90 个压控振荡器，每周更新。</p>
+<p>Open infrastructure for phase-locked loops, analog design, and evidence-first AI agents — PLL Atlas maps 1,205 silicon PLLs + 90 VCOs, updated weekly.</p>
+<p>
+<a class="btn" href="zh/" onclick="try{localStorage.setItem('lang','zh')}catch(e){}">中文版</a>
+<a class="btn" href="en/" onclick="try{localStorage.setItem('lang','en')}catch(e){}">English</a>
+</p>
+<p>首次访问按 IP 地区自动选择语言，手动切换后会被记住。Language is auto-detected by IP region on first visit; your manual choice is remembered.</p>
+<noscript><p><a href="zh/">中文</a> · <a href="en/">English</a></p></noscript>
+</main>
 </body>
 </html>

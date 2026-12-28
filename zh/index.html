@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai4ic — 锁相环 PLL 与模拟集成电路 × AI 智能体开源项目</title>
+<meta name="description" content="面向锁相环（PLL）、模拟集成电路设计与 AI 智能体的开源基础设施。PLL Atlas 收录 1,205 颗硅基锁相环 + 90 个压控振荡器，每周更新；另有全数字锁相环 ADPLL 开源模型与芯片设计智能体技能库。">
+<link rel="canonical" href="https://ai4icer.github.io/zh/">
+<link rel="alternate" hreflang="zh-CN" href="https://ai4icer.github.io/zh/">
+<link rel="alternate" hreflang="en" href="https://ai4icer.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://ai4icer.github.io/">
+<meta property="og:title" content="ai4ic — 锁相环 PLL 与模拟电路 × AI 智能体">
+<meta property="og:description" content="PLL Atlas 锁相环数据库：1,205 颗硅基 PLL + 90 个 VCO，ADPLL 开源模型，模拟集成电路设计智能体技能。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai4icer.github.io/zh/">
+<meta name="keywords" content="PLL,锁相环,全数字锁相环,ADPLL,模拟电路,集成电路设计,芯片设计,AI智能体,开源,抖动,相位噪声,压控振荡器,VCO">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ai4ic — IC design × AI agents","url":"https://ai4icer.github.io/","inLanguage":["en","zh-CN"],"author":{"@type":"Person","name":"ai4ic","url":"https://github.com/ai4icer"}}</script>
+<style>
+:root{--bg:#fafbf9;--surface:#fff;--ink:#0f172a;--muted:#52606f;--line:#dbe2ea;--accent:#0f766e;--accent-ink:#fff;--chip:#eef6f5}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--surface:#151b24;--ink:#e6edf3;--muted:#9aa7b4;--line:#26303d;--accent:#2dd4bf;--accent-ink:#06231f;--chip:#12302c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{padding:64px 0 8px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:10px 0}
+.lede{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:760px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
+.btn{display:inline-block;padding:11px 20px;border:1px solid var(--accent);border-radius:8px;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:34px 0}
+.kpi{background:var(--surface);padding:18px}.kpi b{display:block;font-size:clamp(21px,2.6vw,28px);white-space:nowrap}.kpi span{color:var(--muted);font-size:13px}
+section{padding:26px 0}h2{font-size:26px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:20px}.card p{color:var(--muted);margin:8px 0}
+.tag{display:inline-block;background:var(--chip);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:10px}
+.spec{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-weight:600}
+.list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.row{display:flex;justify-content:space-between;gap:18px;padding:16px 20px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}.row p{margin:2px 0;color:var(--muted);font-size:14px}.row .mono{white-space:nowrap;color:var(--muted)}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.principles div{border-left:3px solid var(--accent);padding:4px 0 4px 16px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 44px;color:var(--muted);font-size:14px}
+.loop{margin:18px 0 0;max-width:760px;width:100%;height:auto;color:var(--accent)}
+@media(max-width:560px){header{padding-top:40px}.row{flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow">ai4ic · 开源芯片设计基础设施 · <a href="../en/" onclick="localStorage.setItem('lang','en')">English</a></div>
+<h1>集成电路设计 × AI 智能体</h1>
+<p class="lede"><strong>面向锁相环（PLL）、模拟电路设计与证据优先 AI 智能体的开源基础设施。</strong>公开数据集、行为级模型与芯片设计智能体技能——每个数字可追溯，每条结论可核对出处。</p>
+<svg class="loop" viewBox="0 0 760 92" role="img" aria-label="锁相环结构框图">
+<g fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="8" y="28" width="86" height="36" rx="6"/><rect x="150" y="28" width="86" height="36" rx="6"/>
+<rect x="292" y="28" width="110" height="36" rx="6"/><rect x="458" y="28" width="86" height="36" rx="6"/>
+<rect x="600" y="28" width="86" height="36" rx="6"/>
+<path d="M94 46h56M236 46h56M402 46h56M544 46h56M686 46h52M738 46v34H643v-16"/>
+</g>
+<g fill="currentColor" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle">
+<text x="51" y="51">REF</text><text x="193" y="51">PFD+CP</text><text x="347" y="51">LOOP FILTER</text>
+<text x="501" y="51">VCO/DCO</text><text x="643" y="51">÷N</text><text x="724" y="38">OUT</text>
+</g></svg>
+<div class="cta">
+<a class="btn primary" href="https://ai4icer.github.io/phase-locked-loop-survey/">探索 PLL Atlas 锁相环图谱</a>
+<a class="btn" href="https://github.com/ai4icer">GitHub 开源项目</a>
+<a class="btn" href="https://ai4icer.github.io/blog/">IC 与 AI 笔记</a>
+</div>
+<div class="kpis">
+<div class="kpi"><b class="mono">1,295</b><span>已发表设计收录</span></div>
+<div class="kpi"><b class="mono">1,205 + 90</b><span>硅基锁相环 + 压控振荡器</span></div>
+<div class="kpi"><b class="mono">11</b><span>芯片设计智能体技能</span></div>
+<div class="kpi"><b class="mono">208 fs</b><span>ADPLL 模型工作点（非流片实测）</span></div>
+<div class="kpi"><b class="mono">每周</b><span>PLL Atlas 数据更新</span></div>
+</div>
+</header>
+
+<section>
+<h2>旗舰开源项目</h2>
+<p class="sub">先看可直接使用的成果——数据、模型与校验工具。</p>
+<div class="grid">
+<article class="card"><span class="tag">数据集 · 在线探索</span>
+<h3>🗺️ PLL Atlas</h3><p><em>把每一颗硅基锁相环放上同一张图。</em>功耗—抖动交互散点图、FoM 对角线、架构族分类、杂散分析，以及「与你的设计对比」百分位工具。</p>
+<div class="spec mono">1,205 颗锁相环 + 90 个 VCO · 2003–2026 · 13 个 IEEE 会议期刊 · FoM 统一重算 · 每周更新</div>
+<div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/">在线探索 →</a><a href="https://github.com/ai4icer/phase-locked-loop-survey">数据集与代码</a><a href="https://ai4icer.github.io/phase-locked-loop-survey/survey.html">调研图表</a></div></article>
+
+<article class="card"><span class="tag">行为级模型</span>
+<h3>🔬 ADPLL Lab</h3><p><em>分数分频全数字锁相环，开源建模。</em>纯 Python 行为模型，含 TDC/DCO 非理想因素与蒙特卡洛，附 SystemVerilog / Verilog-AMS 等效模型。</p>
+<div class="spec mono">208 fs 默认工作点——模型结果，非流片实测 · DOI 10.5281/zenodo.25221871</div>
+<div class="links"><a href="https://github.com/ai4icer/adpll-modeling">代码仓库 →</a><a href="https://doi.org/10.5281/zenodo.25221871">DOI</a></div></article>
+
+<article class="card"><span class="tag">智能体技能 · 校验工具</span>
+<h3>🧰 IC Skill Shelf</h3><p><em>面向芯片设计的智能体技能库。</em>证据优先的操作手册（适配 Claude Code / Codex），附确定性锁相环/模拟电路校验工具（CLI + MCP）。</p>
+<div class="spec mono">11 个技能 · 相位噪声→抖动 · 杂散掩模 · FoM · 结论核验 · 22 个离线测试</div>
+<div class="links"><a href="https://github.com/ai4icer/ic-design-agent-skills">芯片设计技能 →</a><a href="https://github.com/ai4icer/analog-agent-skills">模拟校验工具</a></div></article>
+</div>
+</section>
+
+<section>
+<h2>研究方向</h2>
+<div class="grid">
+<article class="card"><h3>锁相环 PLL</h3><p>电荷泵锁相环、全数字锁相环、亚采样与注入锁定架构；抖动、杂散与 FoM 均标注积分带宽。</p></article>
+<article class="card"><h3>模拟 / 射频 × AI 智能体</h3><p>器件尺寸设计、版图签核、Virtuoso 工作流，以及让设计智能体保持诚实的确定性校验工具。</p></article>
+<article class="card"><h3>证据优先的工程方法</h3><p>流片实测、仿真与估算绝不混口径；缺失数据标注 NR，绝不填零。</p></article>
+</div>
+</section>
+
+<section>
+<h2>全部开源项目</h2>
+<p class="sub">从你的需求出发：给锁相环做对标、建环路模型，或给智能体提供可信校验。</p>
+<div class="list">
+<div class="row"><div><a href="https://github.com/ai4icer/phase-locked-loop-survey"><strong>phase-locked-loop-survey</strong></a><p>PLL Atlas 背后的持续更新调研数据集——逐行核实、FoM 重算、对比图与综述论文。</p></div><span class="mono">1,295 个设计</span></div>
+<div class="row"><div><a href="https://github.com/ai4icer/adpll-modeling"><strong>adpll-modeling</strong></a><p>纯 Python 开源分数分频全数字锁相环行为模型。</p></div><span class="mono">208 fs 模型</span></div>
+<div class="row"><div><a href="https://github.com/ai4icer/ic-design-agent-skills"><strong>ic-design-agent-skills</strong></a><p>RTL/验证、模拟/射频、版图签核、Virtuoso 与论文研究手册。</p></div><span class="mono">11 个技能</span></div>
+<div class="row"><div><a href="https://github.com/ai4icer/analog-agent-skills"><strong>analog-agent-skills</strong></a><p>面向智能体与 CI 的确定性锁相环/模拟校验工具——CLI + MCP。</p></div><span class="mono">22 个测试</span></div>
+<div class="row"><div><a href="https://github.com/ai4icer/arxiv-paper-digest"><strong>arxiv-paper-digest</strong></a><p>把每日 arXiv 论文洪流变成排序好的阅读清单。</p></div><span class="mono">纯 Python</span></div>
+<div class="row"><div><a href="https://github.com/ai4icer/deepseek-search-skill"><strong>deepseek-search-skill</strong></a><p>零依赖搜索客户端与智能体技能——花费闸门、提示词不外泄。</p></div><span class="mono">单文件</span></div>
+<div class="row"><div><a href="https://ai4icer.github.io/blog/"><strong>blog — IC 与 AI 笔记</strong></a><p>锁相环/全数字锁相环、模拟电路设计与 AI 工具笔记。</p></div><span class="mono">阅读 →</span></div>
+</div>
+</section>
+
+<section>
+<h2>论文与文章</h2>
+<div class="grid">
+<article class="card"><span class="tag">论文</span><h3>锁相环调研综述</h3><p>11 页 IEEE 风格综述，覆盖 1,205 颗硅基锁相环设计（2003–2026）：FoM 前沿、架构族与报告口径审计。</p>
+<div class="links"><a href="https://ai4icer.github.io/phase-locked-loop-survey/paper/pll-survey.pdf">阅读 PDF →</a></div></article>
+<article class="card"><span class="tag">笔记</span><h3>IC 与 AI 笔记</h3><p>锁相环/全数字锁相环设计、模拟电路与 AI 智能体工程的工作笔记。</p>
+<div class="links"><a href="https://ai4icer.github.io/blog/">阅读博客 →</a></div></article>
+</div>
+</section>
+
+<section>
+<h2>原则</h2>
+<div class="principles">
+<div><strong>数字必须带条件。</strong><p>每个抖动/FoM 数字旁都标注积分带宽、参考档位与排除项。</p></div>
+<div><strong>NR 不是零。</strong><p>未报告就是未报告；不为图好看而插补数据。</p></div>
+<div><strong>先校验，后结论。</strong><p>网表合法、DRC 干净或退出码为 0，都不等于满足指标。</p></div>
+</div>
+</section>
+
+<footer>
+<p><strong>ai4ic</strong> · <a href="https://github.com/ai4icer">github.com/ai4icer</a> · PLL Atlas 每周更新</p>
+<p>首次访问按 IP 地区自动选择语言；手动切换后会被记住。</p>
+<p>数据 CC-BY 4.0（ETH-EECIS 子集 MIT，Davami &amp; Jang）· 代码 MIT</p>
+</footer>
+</div>
+</body>
+</html>
