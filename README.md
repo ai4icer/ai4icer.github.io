@@ -1,0 +1,28 @@
+# ai4icer.github.io — portal
+
+Single-file portal homepage for ai4ic's open IC-design work: PLL Atlas,
+ADPLL Lab, IC Skill Shelf, all open projects, writing, and principles.
+No build step, no external CDN/fonts/analytics — `index.html` is the site.
+
+Live: https://ai4icer.github.io/
+
+## Maintenance
+
+Numbers on the page and their sources:
+
+- **PLL/VCO counts (1,205 + 90 = 1,295)** — from
+  `ai4icer/phase-locked-loop-survey` dataset; they change with the weekly
+  enrichment. When the survey counts change, update every occurrence in
+  `index.html` (meta description, KPI strip, PLL Atlas card, project list,
+  Writing card) in the same commit series, and keep them identical to the
+  survey repo README, PLL Atlas, and the GitHub repo description.
+- **208 fs** — ADPLL Lab default operating point, always labelled
+  "model, not silicon".
+- **11 skills / 22 offline tests** — recount in `ic-design-agent-skills`
+  and `analog-agent-skills` before changing.
+
+Before pushing: privacy grep for server domains, ports, and personal
+identifiers must be 0, all external links must return 200, and the page
+must render without horizontal scroll at 390px width.
+
+Data CC-BY 4.0 (ETH-EECIS subset MIT, Davami & Jang) · Code MIT.
