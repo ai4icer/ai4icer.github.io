@@ -31,3 +31,9 @@ identifiers must be 0, all external links must return 200, and the page
 must render without horizontal scroll at 390px width.
 
 Data CC-BY 4.0 (ETH-EECIS subset MIT, Davami & Jang) · Code MIT.
+- **Pinned project order** — stars descending, ties by `pushed_at`
+  descending; each row shows ★ count and update date. Re-check with
+  `gh api 'users/ai4icer/repos?per_page=30&type=public'` (fields
+  `stargazers_count`, `pushed_at`) and re-sort `zh/index.html` +
+  `en/index.html` together whenever stars or push dates change the order.
+  Flagship cards keep their narrative order (PLL Atlas first).
