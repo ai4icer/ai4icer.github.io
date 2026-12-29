@@ -1,15 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://ai4icer.github.io/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ai4icer.github.io/zh/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ai4icer.github.io/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai4icer.github.io/"/></url>
-  <url><loc>https://ai4icer.github.io/zh/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ai4icer.github.io/zh/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ai4icer.github.io/en/"/></url>
-  <url><loc>https://ai4icer.github.io/en/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ai4icer.github.io/zh/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ai4icer.github.io/en/"/></url>
-  <url><loc>https://ai4icer.github.io/phase-locked-loop-survey/</loc></url>
-  <url><loc>https://ai4icerblog.ai.studio/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ai4icer.github.io/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/zh/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/en/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/siliconpath/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/adpll-modeling/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/adpll-modeling/overview.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/cppll-modeling/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/phase-locked-loop-survey/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/phase-locked-loop-survey/zh/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/ic-agent-skills/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/ic-agent-skills/zh/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/archive.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/about.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/tags.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/categories.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/6.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/7.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/8.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/9.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/13.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/14.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/15.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/16.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/17.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/18.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/19.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/20.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/21.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/22.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/27.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/28.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/30.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/36.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/37.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/38.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/39.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/40.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ai4icer.github.io/blog/posts/41.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
