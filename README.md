@@ -1,7 +1,7 @@
 # ai4icer.github.io — portal
 
 Bilingual (zh/en) portal homepage for ai4ic's open IC-design work: PLL Atlas,
-ADPLL Lab, IC Skill Shelf, all open projects, writing, and principles.
+ADPLL Lab, CPPLL Lab, IC Skill Shelf, all open projects, writing, and principles.
 No build step, no external CDN/fonts/analytics. Three entries:
 `index.html` (language router: IP region via ipapi.co country lookup,
 fallback `navigator.language`, manual choice in localStorage),
@@ -22,6 +22,10 @@ Numbers on the page and their sources:
   Writing card) in the same commit series, and keep them identical to the
   survey repo README, PLL Atlas, and the GitHub repo description.
 - **208 fs** — ADPLL Lab default operating point, always labelled
+  "model, not silicon".
+- **241.9 fs integer-N / 330.6 fs fractional-N** — CPPLL Lab optimal-
+  bandwidth model results (100 Hz–20 MHz integration, 3.6 GHz output,
+  40 MHz good-tier reference, 66/66 tests), always labelled
   "model, not silicon".
 - **11 skills / 22 offline tests** — recount in `ic-agent-skills`
   and `analog-checker-mcp` before changing.
