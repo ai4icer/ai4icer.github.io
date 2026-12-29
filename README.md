@@ -23,8 +23,8 @@ Numbers on the page and their sources:
   survey repo README, PLL Atlas, and the GitHub repo description.
 - **208 fs** — ADPLL Lab default operating point, always labelled
   "model, not silicon".
-- **11 skills / 22 offline tests** — recount in `ic-design-agent-skills`
-  and `analog-agent-skills` before changing.
+- **11 skills / 22 offline tests** — recount in `ic-agent-skills`
+  and `analog-checker-mcp` before changing.
 
 Before pushing: privacy grep for server domains, ports, and personal
 identifiers must be 0, all external links must return 200, and the page
