@@ -3,8 +3,8 @@
 Bilingual (zh/en) portal homepage for ai4ic's open IC-design work: PLL Atlas,
 ADPLL Lab, CPPLL Lab, IC Skill Shelf, all open projects, writing, and principles.
 No build step, no external CDN/fonts/analytics. Three entries:
-`index.html` (language router: IP region via ipapi.co country lookup,
-fallback `navigator.language`, manual choice in localStorage),
+`index.html` (language router: `navigator.language` browser detection,
+manual choice in localStorage with silent fallback),
 `zh/index.html` (static Chinese, SEO-indexable), `en/index.html`
 (static English); hreflang zh-CN/en/x-default + canonical on all three,
 plus `sitemap.xml` and `robots.txt`.

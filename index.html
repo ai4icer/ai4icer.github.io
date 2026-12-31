@@ -27,20 +27,15 @@ p{color:#52606f}@media(prefers-color-scheme:dark){p{color:#9aa7b4}}</style>
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch(e) {}
   if (saved === 'zh' || saved === 'en') { go(saved); return; }
-  function byLanguage(){
-    var l = (navigator.language || '').toLowerCase();
-    go(l.indexOf('zh') === 0 ? 'zh' : 'en');
+  var langs = [];
+  try {
+    langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || navigator.userLanguage || ''];
+  } catch(e) {}
+  var isZh = false;
+  for (var i = 0; i < langs.length; i++) {
+    if (String(langs[i] || '').toLowerCase().indexOf('zh') === 0) { isZh = true; break; }
   }
-  var done = false;
-  var timer = setTimeout(function(){ if(!done){ done = true; byLanguage(); } }, 1800);
-  fetch('https://ipapi.co/country/', {cache:'no-store'})
-    .then(function(r){ return r.text(); })
-    .then(function(cc){
-      if (done) return; done = true; clearTimeout(timer);
-      cc = (cc || '').trim().toUpperCase();
-      go(['CN','TW','HK','MO','SG'].indexOf(cc) >= 0 ? 'zh' : 'en');
-    })
-    .catch(function(){ if(!done){ done = true; clearTimeout(timer); byLanguage(); } });
+  go(isZh ? 'zh' : 'en');
 })();
 </script>
 </head>
@@ -53,7 +48,7 @@ p{color:#52606f}@media(prefers-color-scheme:dark){p{color:#9aa7b4}}</style>
 <a class="btn" href="zh/" onclick="try{localStorage.setItem('lang','zh')}catch(e){}">中文版</a>
 <a class="btn" href="en/" onclick="try{localStorage.setItem('lang','en')}catch(e){}">English</a>
 </p>
-<p>首次访问按 IP 地区自动选择语言，手动切换后会被记住。Language is auto-detected by IP region on first visit; your manual choice is remembered.</p>
+<p>首次访问按浏览器语言自动选择，手动切换后会被记住。Language is auto-detected by browser language on first visit; your manual choice is remembered.</p>
 <noscript><p><a href="zh/">中文</a> · <a href="en/">English</a></p></noscript>
 </main>
 </body>
