@@ -27,7 +27,7 @@ Numbers on the page and their sources:
   bandwidth model results (100 Hz–20 MHz integration, 3.6 GHz output,
   40 MHz good-tier reference, 66/66 tests), always labelled
   "model, not silicon".
-- **11 skills / 22 offline tests** — recount in `ic-agent-skills`
+- **19 skills / 34 offline tests** — recount in `ic-agent-skills`
   and `analog-checker-mcp` before changing.
 
 Before pushing: privacy grep for server domains, ports, and personal
